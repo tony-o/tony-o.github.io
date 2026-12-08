@@ -1,26 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>dbks - Refactoring HTTP::Server::Async purée</title>
-   	<meta name="description" content="Refactoring HTTP::Server::Async purée" />
+    <title>Refactoring HTTP::Server::Async purée | Death By Keystroke</title>
+   	<meta name="description" content="Rewriting HTTP::Server::Async from scratch in Perl 6: the server role, how an HTTP server fits together, and the middleware, handler and after hooks." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type" />
     <meta content="utf-8" http-equiv="encoding" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.2.0/styles/base16/danqing.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Big+Shoulders+Display:wght@900&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" />
+    <link rel="canonical" href="https://deathbykeystroke.com/articles/20150731-refactoring-httpserverasync.html" />
+    <meta property="og:site_name" content="Death By Keystroke" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Refactoring HTTP::Server::Async purée | Death By Keystroke" />
+    <meta property="og:description" content="Rewriting HTTP::Server::Async from scratch in Perl 6: the server role, how an HTTP server fits together, and the middleware, handler and after hooks." />
+    <meta property="og:url" content="https://deathbykeystroke.com/articles/20150731-refactoring-httpserverasync.html" />
+    <meta property="og:image" content="https://deathbykeystroke.com/i/art/20150731-refactoring-httpserverasync.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Refactoring HTTP::Server::Async purée | Death By Keystroke" />
+    <meta name="twitter:description" content="Rewriting HTTP::Server::Async from scratch in Perl 6: the server role, how an HTTP server fits together, and the middleware, handler and after hooks." />
+    <meta name="twitter:image" content="https://deathbykeystroke.com/i/art/20150731-refactoring-httpserverasync.jpg" />
+    <link rel="preload" as="image" href="/i/art/20150731-refactoring-httpserverasync.jpg" fetchpriority="high" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"tony-o"},"datePublished":"2015-07-31","headline":"Refactoring HTTP::Server::Async purée","image":"https://deathbykeystroke.com/i/art/20150731-refactoring-httpserverasync.jpg","mainEntityOfPage":"https://deathbykeystroke.com/articles/20150731-refactoring-httpserverasync.html","url":"https://deathbykeystroke.com/articles/20150731-refactoring-httpserverasync.html"}</script>
     <link rel="stylesheet" href="/s/style.css" />
   </head>
-  <body>
-    <div id="title">
-      <a href="/"><img alt="dbks logo" src="/i/dbks.png" /></a> <a href="/"><h1>deathbykeystroke</h1></a>
+  <body class="post" style="--h:168;--x:28%;--y:61%;--x2:22%;--y2:75%;--art:url('/i/art/20150731-refactoring-httpserverasync.jpg')">
+    <nav class="topbar"><a class="cell" href="/">Death By Keystroke</a><a class="cell" href="/topics/programming.html">Programming</a><a class="cell on" href="/topics/raku.html">Raku</a><a class="cell" href="/topics/go.html">Go</a></nav>
+    <div class="subbar">
+      <a class="logo" href="/">DBKS</a>
+      <span class="section">Raku</span>
+      <span class="spacer"></span>
+      <a href="https://github.com/tony-o">GitHub</a>
+      <a href="https://twitter.com/oynoto">Twitter</a>
+      <a class="pill" href="https://www.patreon.com/oynot">Patreon</a>
     </div>
-    <div id="article">
-      <h1>Refactoring HTTP::Server::Async purée</h1>
-      <h6>// date:  2015-07-31</h6>
-      <h6>// filed: <a href="/tags/programming.html">programming</a>, <a href="/tags/rakudo.html">rakudo</a></h6>
-      <h6>// <a href="https://deathbykeystroke.com/articles/20150731-refactoring-httpserverasync.html">perma</a></h6>
-      <br/>
 
-      <p>purée Even serialized HTTP servers are complicated. Let's make one
+    <header id="posthead" class=" img">
+      <h1>Refactoring HTTP::Server::Async purée</h1>
+      <p class="dek">Rewriting HTTP::Server::Async from scratch in Perl 6: the server role, how an HTTP server fits together, and the middleware, handler and after hooks.</p>
+      <div class="byline">
+        <h6>// date:  <time datetime="2015-07-31">2015-07-31</time></h6>
+        <h6>// filed: <a href="/tags/programming.html">programming</a>, <a href="/tags/rakudo.html">rakudo</a></h6>
+        <h6>// <a href="https://deathbykeystroke.com/articles/20150731-refactoring-httpserverasync.html">perma</a></h6>
+      </div>
+    </header>
+    <div id="banner" class=" img"></div>
+    <div id="article">
+<p>purée Even serialized HTTP servers are complicated. Let's make one
 that is asynchronous for the three Fs; fun, frustration, fury.</p>
 <p>We're going to rewrite HTTP::Server::Async from near scratch because,
 frankly, it's crap. I hate that it even has my name on it. I wrote it
@@ -33,24 +59,24 @@ environment. I created that role with the intention of folks creating
 their own versions of HTTP servers that are hot swappable under front
 ends. Similar to the way Mojolicious will run under their home grown
 server, or hypnotoad, or coolguyluke420's hacked together monster.</p>
-<h3 id="httpserverasync">HTTP::Server::Async</h3>
-<h4 id="the-cornerstone-of-any-hipsters-repertoire">The cornerstone of
-any hipster's repertoire</h4>
+<h4 id="httpserverasync">HTTP::Server::Async</h4>
+<h5 id="the-cornerstone-of-any-hipsters-repertoire">The cornerstone of
+any hipster's repertoire</h5>
 <p>--</p>
-<h3 id="itinerary">Itinerary</h3>
+<h4 id="itinerary">Itinerary</h4>
 <ol>
 <li>Install <code>HTTP::Server</code></li>
 <li>Anatomy of an HTTP server</li>
 <li>Write code</li>
 </ol>
 <p>Let's get on with it.</p>
-<h3 id="install-httpserver">Install <code>HTTP::Server</code></h3>
+<h4 id="install-httpserver">Install <code>HTTP::Server</code></h4>
 <p>If you're into <code>zef</code> and its awesomeness. If you're asking
 what <code>zef</code> is then you should definitely go check it out.</p>
 <pre><code>zef install HTTP::Server</code></pre>
 <p>If you're not into <code>zef</code>'s freshness</p>
 <pre><code>panda install HTTP::Server</code></pre>
-<h3 id="anatomy-of-an-http-server">Anatomy of an HTTP Server</h3>
+<h4 id="anatomy-of-an-http-server">Anatomy of an HTTP Server</h4>
 <p>HTTP servers are fairly simple. They run fast and loose, like old
 gregg. There are also a lot of caveats to the simple process I'm going
 to write below.</p>
@@ -72,13 +98,13 @@ to allow this to happen)</li>
 <p>Some of the caveats are listed above, there are whole lot of other
 things going on that we'll explore as we write some hipster perl6
 codes.</p>
-<h3 id="write-code">Write Code</h3>
+<h4 id="write-code">Write Code</h4>
 <p>I'm going to make some assumptions about you and assume you have a
 text editor, perl6, and understand at least some perl6 basics.</p>
 <div class="sourceCode" id="cb3"><pre
 class="sourceCode perl"><code class="sourceCode perl"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">use</span> <span class="fu">HTTP::Server</span>;</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>class <span class="fu">HTTP::Server</span>::<span class="fu">Async</span> does <span class="fu">HTTP::Server</span> {</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>class <span class="fu">HTTP::Server</span>::<span class="fu">Async</span> <span class="fu">does</span> <span class="fu">HTTP</span>::<span class="fu">Server</span> {</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  has Int    <span class="wa">$.</span><span class="dt">port</span> = <span class="dv">1666</span>;</span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  has Str    <span class="wa">$.</span><span class="dt">ip</span>   = <span class="ot">&#39;</span><span class="ss">0.0.0.0</span><span class="ot">&#39;</span>;</span>
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
@@ -105,16 +131,16 @@ class="sourceCode perl"><code class="sourceCode perl"><span id="cb3-1"><a href="
 <span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>  }</span>
 <span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>};</span></code></pre></div>
 <p>Let's chunk this hunk of crap a part and go piece by piece.</p>
-<h4 id="customs-and-declarations">Customs and declarations</h4>
+<h5 id="customs-and-declarations">Customs and declarations</h5>
 <div class="sourceCode" id="cb4"><pre
 class="sourceCode perl"><code class="sourceCode perl"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">use</span> <span class="fu">HTTP::Server</span>;</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>class <span class="fu">HTTP::Server</span>::<span class="fu">Async</span> does <span class="fu">HTTP::Server</span> {</span></code></pre></div>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>class <span class="fu">HTTP::Server</span>::<span class="fu">Async</span> <span class="fu">does</span> <span class="fu">HTTP</span>::<span class="fu">Server</span> {</span></code></pre></div>
 <p>Here we're creating the class <code>HTTP::Server::Async</code> and
 letting perl6 know that we're going to implement whatever
 <code>HTTP::Server</code> tells us we should.</p>
-<h4 id="method-stubbing-and-parameter-defaults">Method stubbing and
-parameter defaults</h4>
+<h5 id="method-stubbing-and-parameter-defaults">Method stubbing and
+parameter defaults</h5>
 <p>We're setting ourselves up to not have to do a lot of error checking.
 We're setting the default port to the mark of the beast plus 1k
 <code>1666</code>. Our default ip to listen on is <code>0.0.0.0</code>,
@@ -166,8 +192,8 @@ class="sourceCode perl"><code class="sourceCode perl"><span id="cb8-1"><a href="
 <span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>      <span class="dt">$prom</span>.keep(True);</span>
 <span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    });</span>
 <span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>    await <span class="dt">$prom</span> <span class="kw">if</span> <span class="dt">$block</span>;</span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    <span class="kw">return</span> <span class="dt">$prom</span>;</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>    await <span class="dt">$prom</span> <span class="cf">if</span> <span class="dt">$block</span>;</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dt">$prom</span>;</span>
 <span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>  }</span></code></pre></div>
 <p>Wow this is sooooooo cool. We have an Async socket that listens,
 accepts connections and absolutely nothing else. We're at a decision
@@ -184,7 +210,7 @@ class="sourceCode perl"><code class="sourceCode perl"><span id="cb9-1"><a href="
 <span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="st">What&#39;s up</span><span class="ot">}</span>);</span>
 <span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>      <span class="dt">$conn</span>.<span class="fu">close</span>;</span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>      CATCH { <span class="kw">default</span> { .<span class="fu">say</span>; } }</span></code></pre></div>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>      CATCH { <span class="cf">default</span> { .<span class="fu">say</span>; } }</span></code></pre></div>
 <p>Couple of notes at this point.</p>
 <ol>
 <li>The <code>CATCH</code> is vitally important to troubleshooting;
@@ -219,13 +245,13 @@ class="sourceCode perl"><code class="sourceCode perl"><span id="cb11-1"><a href=
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>      <span class="kw">my</span> Buf <span class="dt">$rn</span>   .=new(<span class="ot">&quot;</span><span class="ch">\r\n\r\n</span><span class="ot">&quot;</span>.encode); <span class="co">#our header end detector</span></span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>      <span class="dt">$conn</span>.bytes_supply.tap(-&gt; <span class="dt">$bytes</span> {</span>
 <span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>        <span class="dt">$data</span> ~= <span class="dt">$bytes</span>;</span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>        <span class="kw">while</span> <span class="dt">$index</span>++ &lt; <span class="dt">$data</span>.elems - <span class="dv">3</span> {</span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>          <span class="kw">last</span> <span class="kw">if</span> <span class="dt">$data</span>[<span class="dt">$index</span>]   == <span class="dt">$rn</span>[<span class="dv">0</span>] &amp;&amp;</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">while</span> <span class="dt">$index</span>++ &lt; <span class="dt">$data</span>.elems - <span class="dv">3</span> {</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>          <span class="cf">last</span> <span class="cf">if</span> <span class="dt">$data</span>[<span class="dt">$index</span>]   == <span class="dt">$rn</span>[<span class="dv">0</span>] &amp;&amp;</span>
 <span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>                  <span class="dt">$data</span>[<span class="dt">$index</span>+<span class="dv">1</span>] == <span class="dt">$rn</span>[<span class="dv">1</span>] &amp;&amp;</span>
 <span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>                  <span class="dt">$data</span>[<span class="dt">$index</span>+<span class="dv">2</span>] == <span class="dt">$rn</span>[<span class="dv">2</span>] &amp;&amp;</span>
 <span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>                  <span class="dt">$data</span>[<span class="dt">$index</span>+<span class="dv">3</span>] == <span class="dt">$rn</span>[<span class="dv">3</span>];</span>
 <span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>        }</span>
-<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>        self!parse(<span class="dt">$data</span>, <span class="dt">$index</span>) <span class="kw">if</span> <span class="dt">$index</span> != <span class="dt">$data</span>.elems;</span></code></pre></div>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>        self!parse(<span class="dt">$data</span>, <span class="dt">$index</span>) <span class="cf">if</span> <span class="dt">$index</span> != <span class="dt">$data</span>.elems;</span></code></pre></div>
 <p>Now we need to write a crude request parsing method. In preparation
 of that we're going to fill out <code>method middleware</code>,
 <code>method handler</code>, and <code>method after</code>. Then we're
@@ -233,14 +259,14 @@ going to call this article a wrap and do the parsing as another
 article.</p>
 <p>The point of the methods above is to allow the user of the server to
 hook into three parts of the request life.</p>
-<h5 id="method-middleware"><code>method middleware</code></h5>
+<h6 id="method-middleware"><code>method middleware</code></h6>
 <p>Middleware is called whenever the headers are complete. So, possibly
 before the request is fully received but definitely when the headers are
 explicitly complete.</p>
-<h5 id="method-handler"><code>method handler</code></h5>
+<h6 id="method-handler"><code>method handler</code></h6>
 <p>Handlers are called when the request is complete; that means both the
 headers and request body are fully parsed.</p>
-<h5 id="method-after"><code>method after</code></h5>
+<h6 id="method-after"><code>method after</code></h6>
 <p>After-ware are called when the request is complete. The
 <code>response</code> object should no longer be used to send data, and
 modifying the <code>request</code> object has no affect downstream.</p>
@@ -259,7 +285,6 @@ class="sourceCode perl"><code class="sourceCode perl"><span id="cb12-1"><a href=
 <span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>    <span class="dt">@</span>.middleware.<span class="fu">push</span>(<span class="dt">$sub</span>);</span>
 <span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>  }</span></code></pre></div>
 <p>Next up, request parsing and processing!</p>
-
 
     </div>
     <div id="footer">

@@ -1,6 +1,7 @@
 Building a Cro App - Part 1
 building-a-cro-app-part-1
 rakudo, programming
+Building a Cro app, part one: a 90s-style bulletin board with logins, templates, a database, and public and members-only pages.
 
 This whole article will encompass building a Cro application (with DB and templating), configuring your apache web server, and ensuring your app is running with systemd.
 

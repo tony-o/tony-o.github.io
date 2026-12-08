@@ -1,26 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>dbks - Real Macros in Go</title>
-   	<meta name="description" content="Real Macros in Go" />
+    <title>Real Macros in Go | Death By Keystroke</title>
+   	<meta name="description" content="Using the C preprocessor and a Makefile to get real macros in Go, with examples for map, filter and error handling." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type" />
     <meta content="utf-8" http-equiv="encoding" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.2.0/styles/base16/danqing.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Big+Shoulders+Display:wght@900&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" />
+    <link rel="canonical" href="https://deathbykeystroke.com/articles/20220106-real-macros-in-go.html" />
+    <meta property="og:site_name" content="Death By Keystroke" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Real Macros in Go | Death By Keystroke" />
+    <meta property="og:description" content="Using the C preprocessor and a Makefile to get real macros in Go, with examples for map, filter and error handling." />
+    <meta property="og:url" content="https://deathbykeystroke.com/articles/20220106-real-macros-in-go.html" />
+    <meta property="og:image" content="https://deathbykeystroke.com/i/art/20220106-real-macros-in-go.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Real Macros in Go | Death By Keystroke" />
+    <meta name="twitter:description" content="Using the C preprocessor and a Makefile to get real macros in Go, with examples for map, filter and error handling." />
+    <meta name="twitter:image" content="https://deathbykeystroke.com/i/art/20220106-real-macros-in-go.jpg" />
+    <link rel="preload" as="image" href="/i/art/20220106-real-macros-in-go.jpg" fetchpriority="high" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"tony-o"},"datePublished":"2022-01-06","headline":"Real Macros in Go","image":"https://deathbykeystroke.com/i/art/20220106-real-macros-in-go.jpg","mainEntityOfPage":"https://deathbykeystroke.com/articles/20220106-real-macros-in-go.html","url":"https://deathbykeystroke.com/articles/20220106-real-macros-in-go.html"}</script>
     <link rel="stylesheet" href="/s/style.css" />
   </head>
-  <body>
-    <div id="title">
-      <a href="/"><img alt="dbks logo" src="/i/dbks.png" /></a> <a href="/"><h1>deathbykeystroke</h1></a>
+  <body class="post" style="--h:272;--x:22%;--y:44%;--x2:33%;--y2:25%;--art:url('/i/art/20220106-real-macros-in-go.jpg')">
+    <nav class="topbar"><a class="cell" href="/">Death By Keystroke</a><a class="cell" href="/topics/programming.html">Programming</a><a class="cell" href="/topics/raku.html">Raku</a><a class="cell on" href="/topics/go.html">Go</a></nav>
+    <div class="subbar">
+      <a class="logo" href="/">DBKS</a>
+      <span class="section">Go</span>
+      <span class="spacer"></span>
+      <a href="https://github.com/tony-o">GitHub</a>
+      <a href="https://twitter.com/oynoto">Twitter</a>
+      <a class="pill" href="https://www.patreon.com/oynot">Patreon</a>
     </div>
-    <div id="article">
-      <h1>Real Macros in Go</h1>
-      <h6>// date:  2022-01-06</h6>
-      <h6>// filed: <a href="/tags/golang.html">golang</a>, <a href="/tags/programming.html">programming</a></h6>
-      <h6>// <a href="https://deathbykeystroke.com/articles/20220106-real-macros-in-go.html">perma</a></h6>
-      <br/>
 
-      <h2 id="so-you-want-real-macros">So, you want real macros?</h2>
+    <header id="posthead" class=" img">
+      <h1>Real Macros in Go</h1>
+      <p class="dek">Using the C preprocessor and a Makefile to get real macros in Go, with examples for map, filter and error handling.</p>
+      <div class="byline">
+        <h6>// date:  <time datetime="2022-01-06">2022-01-06</time></h6>
+        <h6>// filed: <a href="/tags/golang.html">golang</a>, <a href="/tags/programming.html">programming</a></h6>
+        <h6>// <a href="https://deathbykeystroke.com/articles/20220106-real-macros-in-go.html">perma</a></h6>
+      </div>
+    </header>
+    <div id="banner" class=" img"></div>
+    <div id="article">
+<h3 id="so-you-want-real-macros">So, you want real macros?</h3>
 <p>Tough luck. -go.</p>
 <p>We don't need go for that. -this article</p>
 <p>Let's get some <em>real</em> macros going in our build process! This
@@ -32,7 +58,7 @@ We'll pick off the two easy ones, map and filter. We're going to use the
 C preprocessor so our macros will look like those of C, of course you're
 welcome to use M4 or any other more generic preprocessor, maybe you
 could write your own.</p>
-<h3 id="setup">Setup</h3>
+<h4 id="setup">Setup</h4>
 <p>The setup for this article is pretty straight forward, start a go
 project and then write a make file. We're going to start with this
 directory structure:</p>
@@ -42,7 +68,7 @@ directory structure:</p>
 ├── macros
 │   └── functions.h
 └─── makefile</code></pre>
-<h4 id="app.cgo">app.cgo</h4>
+<h5 id="app.cgo">app.cgo</h5>
 <p>This file is going to be our unprocessed go code, in it will be all
 of our go. Let's start with the following:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode go"><code class="sourceCode go"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">package</span> main</span>
@@ -77,11 +103,11 @@ elements in <code>bs</code>. Your results may differ but they should be
 deterministic between runs (rand isn't truly random).</p>
 <p>One more thing to do before we start making our lives more
 meaningful.</p>
-<h4 id="makefile">makefile</h4>
+<h5 id="makefile">makefile</h5>
 <p>Here's where the magic really starts to glitterbomb:</p>
 <div class="sourceCode" id="cb4"><pre
 class="sourceCode makefile"><code class="sourceCode makefile"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="dv">all:</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    cat app.cgo | perl -np -e <span class="st">&#39;s{^\t*//(\#.+)</span><span class="ch">$$</span><span class="st">}{</span><span class="ch">$$</span><span class="st">1}&#39;</span> | gcc -P -traditional -E - 2&gt;/dev/null | cat -s | goimports 1&gt;app.go</span></code></pre></div>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="er">    </span>cat app.cgo | perl -np -e <span class="st">&#39;s{^\t*//(\#.+)</span><span class="ch">$$</span><span class="st">}{</span><span class="ch">$$</span><span class="st">1}&#39;</span> | gcc -P -traditional -E - 2&gt;/dev/null | cat -s | goimports 1&gt;app.go</span></code></pre></div>
 <p>NOTE: if you're new to makefiles, the space prior to the command for
 the <code>all</code> directive must be a tab and not a series of
 spaces.</p>
@@ -129,22 +155,22 @@ before writing to app.go</li>
 <span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>Kind of what we expected, just plain ol' go. Now we do some
 MAGIC!</p>
-<h3 id="macros">Macros!</h3>
+<h4 id="macros">Macros!</h4>
 <p>If you notice, we have a folder called <code>macros</code> with a
 file <code>functions.h</code>. Load this file into your editor and let's
 get to making it happen!</p>
 <p>Let's write a FILTER macro, we're going to stick to C conventions and
 just make the macros entirely upper case:</p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#define FILTER(arr, condition, type) \</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="pp">func(arr []type) []type { \</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="pp">    zs := []type{}; \</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="pp">    for i := range arr {; \</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="pp">        if condition { \</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="pp">            zs = append(zs, arr[i]); \</span></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="pp">        } \</span></span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="pp">    }; \</span></span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="pp">    return zs; \</span></span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="pp">}(arr)</span></span></code></pre></div>
+<div class="sourceCode" id="cb6"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#define FILTER</span><span class="op">(</span><span class="pp">arr</span><span class="op">,</span><span class="pp"> condition</span><span class="op">,</span><span class="pp"> type</span><span class="op">)</span><span class="pp"> </span><span class="op">\</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="pp">func</span><span class="op">(</span><span class="pp">arr </span><span class="op">[]</span><span class="pp">type</span><span class="op">)</span><span class="pp"> </span><span class="op">[]</span><span class="pp">type </span><span class="op">{</span><span class="pp"> </span><span class="op">\</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="pp">    zs </span><span class="op">:=</span><span class="pp"> </span><span class="op">[]</span><span class="pp">type</span><span class="op">{};</span><span class="pp"> </span><span class="op">\</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="pp">    </span><span class="cf">for</span><span class="pp"> i </span><span class="op">:=</span><span class="pp"> range arr </span><span class="op">{;</span><span class="pp"> </span><span class="op">\</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="pp">        </span><span class="cf">if</span><span class="pp"> condition </span><span class="op">{</span><span class="pp"> </span><span class="op">\</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="pp">            zs </span><span class="op">=</span><span class="pp"> append</span><span class="op">(</span><span class="pp">zs</span><span class="op">,</span><span class="pp"> arr</span><span class="op">[</span><span class="pp">i</span><span class="op">]);</span><span class="pp"> </span><span class="op">\</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="pp">        </span><span class="op">}</span><span class="pp"> </span><span class="op">\</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="pp">    </span><span class="op">};</span><span class="pp"> </span><span class="op">\</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="pp">    </span><span class="cf">return</span><span class="pp"> zs</span><span class="op">;</span><span class="pp"> </span><span class="op">\</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="op">}(</span><span class="pp">arr</span><span class="op">)</span></span></code></pre></div>
 <p>Two things you'll notice:</p>
 <ol>
 <li>a lot of semicolons. This is because C macros do not expand to a new
@@ -259,14 +285,14 @@ js=506 ints</code></pre>
 to verify your results. We're definitely in Willy Wonka's office now,
 let's seal the deal and be the new chocolate maker with
 <code>FOLDL</code>:</p>
-<div class="sourceCode" id="cb15"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#define FOLDL(test, init, arr, type, returnType) \</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="pp">func(fn func(a returnType, b type) returnType, acc returnType, arr []type) returnType { \</span></span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="pp">    res := acc; \</span></span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="pp">    for i := range arr { \</span></span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="pp">        res = fn(res, arr[len(arr) - 1 - i]); \</span></span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="pp">    }; \</span></span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="pp">    return res; \</span></span>
-<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="pp">}(test, init, arr)</span></span></code></pre></div>
+<div class="sourceCode" id="cb15"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#define FOLDL</span><span class="op">(</span><span class="pp">test</span><span class="op">,</span><span class="pp"> init</span><span class="op">,</span><span class="pp"> arr</span><span class="op">,</span><span class="pp"> type</span><span class="op">,</span><span class="pp"> returnType</span><span class="op">)</span><span class="pp"> </span><span class="op">\</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="pp">func</span><span class="op">(</span><span class="pp">fn func</span><span class="op">(</span><span class="pp">a returnType</span><span class="op">,</span><span class="pp"> b type</span><span class="op">)</span><span class="pp"> returnType</span><span class="op">,</span><span class="pp"> acc returnType</span><span class="op">,</span><span class="pp"> arr </span><span class="op">[]</span><span class="pp">type</span><span class="op">)</span><span class="pp"> returnType </span><span class="op">{</span><span class="pp"> </span><span class="op">\</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="pp">    res </span><span class="op">:=</span><span class="pp"> acc</span><span class="op">;</span><span class="pp"> </span><span class="op">\</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="pp">    </span><span class="cf">for</span><span class="pp"> i </span><span class="op">:=</span><span class="pp"> range arr </span><span class="op">{</span><span class="pp"> </span><span class="op">\</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="pp">        res </span><span class="op">=</span><span class="pp"> fn</span><span class="op">(</span><span class="pp">res</span><span class="op">,</span><span class="pp"> arr</span><span class="op">[</span><span class="pp">len</span><span class="op">(</span><span class="pp">arr</span><span class="op">)</span><span class="pp"> </span><span class="op">-</span><span class="pp"> </span><span class="dv">1</span><span class="pp"> </span><span class="op">-</span><span class="pp"> i</span><span class="op">]);</span><span class="pp"> </span><span class="op">\</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="pp">    </span><span class="op">};</span><span class="pp"> </span><span class="op">\</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="pp">    </span><span class="cf">return</span><span class="pp"> res</span><span class="op">;</span><span class="pp"> </span><span class="op">\</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="op">}(</span><span class="pp">test</span><span class="op">,</span><span class="pp"> init</span><span class="op">,</span><span class="pp"> arr</span><span class="op">)</span></span></code></pre></div>
 <p>And we can call this macro with:</p>
 <div class="sourceCode" id="cb16"><pre
 class="sourceCode go"><code class="sourceCode go"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>    ks <span class="op">:=</span> FOLDL<span class="op">(</span><span class="kw">func</span><span class="op">(</span>a <span class="dt">int</span><span class="op">,</span> b Demo<span class="op">)</span> <span class="dt">int</span> <span class="op">{</span> <span class="cf">return</span> a <span class="op">+</span> b<span class="op">.</span>A <span class="op">},</span> <span class="dv">0</span><span class="op">,</span> as<span class="op">,</span> Demo<span class="op">,</span> <span class="dt">int</span><span class="op">)</span></span>
@@ -296,8 +322,8 @@ class="sourceCode go"><code class="sourceCode go"><span id="cb17-1"><a href="#cb
 sum(as)=48533,ks=48533
 ...</code></pre>
 <p>It works!</p>
-<h3 id="other-considerations">Other Considerations</h3>
-<h4 id="makefile-directives">Makefile Directives</h4>
+<h4 id="other-considerations">Other Considerations</h4>
+<h5 id="makefile-directives">Makefile Directives</h5>
 <p>Our makefile is <em>very</em> basic. There's tons of tutorials out
 there on how to iterate all <code>*.cgo</code> files in a repo in your
 makefile so you don't have to list each cgo file in your makefile and
@@ -307,22 +333,21 @@ article it was helpful to have these two rules allowing
 app and to just see the preprocessor output respectively:</p>
 <div class="sourceCode" id="cb19"><pre
 class="sourceCode makefile"><code class="sourceCode makefile"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="dv">debug:</span></span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    cat app.cgo | perl -np -e <span class="st">&#39;s{^\t*//(\#.+)</span><span class="ch">$$</span><span class="st">}{</span><span class="ch">$$</span><span class="st">1}&#39;</span> | gcc -P -CC -traditional -E - 2&gt;/dev/null | cat -s | tee /dev/tty | goimports</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="er">    </span>cat app.cgo | perl -np -e <span class="st">&#39;s{^\t*//(\#.+)</span><span class="ch">$$</span><span class="st">}{</span><span class="ch">$$</span><span class="st">1}&#39;</span> | gcc -P -CC -traditional -E - 2&gt;/dev/null | cat -s | tee /dev/tty | goimports</span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="dv">run:</span><span class="dt"> all</span></span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    if [[ -f app.go ]]; then go run app.go; rm app.go; else echo <span class="st">&quot;app.go failed to generate&quot;</span>; fi</span></code></pre></div>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="er">    </span>if [[ -f app.go ]]; then go run app.go; rm app.go; else echo <span class="st">&quot;app.go failed to generate&quot;</span>; fi</span></code></pre></div>
 <p>Again, note if you're new to makefiles, the space prior to the
 command for that directive must be a tab and not a series of spaces.</p>
-<h4 id="error-handling">Error Handling</h4>
+<h5 id="error-handling">Error Handling</h5>
 <p>This could be used all over the place for the tedious
 <code>if err != nil { ... }</code> and just checked with an
 <code>ERROR(err)</code> macro.</p>
-<h4 id="code-generation">Code Generation</h4>
+<h5 id="code-generation">Code Generation</h5>
 <p>This is a lot cleaner than using the code generation for these types
 and it's a lot more readily fixable if a bug is discovered or if
 something slightly different is needed. A lot less boilerplate.</p>
 <p>That's it for today - have fun!</p>
-
 
     </div>
     <div id="footer">

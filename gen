@@ -3,12 +3,13 @@
 use strict;
 use warnings;
 use File::Slurp qw<slurp>;
+use JSON::PP;
 use open qw<:std IO :encoding(UTF-8)>;
 
 $ENV{PERL_LWP_SSL_VERIFY_HOSTNAME} = 0;
 
 my @articles = grep { -f $_ } glob('articles/*.md');
-my (@titles, @dates, %tags, @links, %files);
+my (%tags, %files);
 
 %files = map { $_ => 0 } grep { -f $_ } glob('./docs/*.html'),
          map { $_ => 0 } grep { -f $_ } glob('./docs/articles/*.html'),
@@ -25,7 +26,7 @@ sub render {
   print {$fh} $data;
   close $fh;
 
-  qx`pandoc '/tmp/dbks.md' -o '/tmp/dbks.html' -t html -f markdown_mmd-tex_math_dollars`;
+  qx`pandoc '/tmp/dbks.md' -o '/tmp/dbks.html' -t html --shift-heading-level-by=1 -f markdown_mmd-tex_math_dollars`;
   my $in = slurp('/tmp/dbks.html', binmode => 'utf8');
   $in;
 }
@@ -42,25 +43,189 @@ sub spurt {
   close $fh;
 }
 
+my %glyph = (
+  ai => 'AI', database => 'DB', golang => 'GO', postgres => 'PG',
+  programming => '</>', rakudo => 'RK', systems => 'SYS',
+);
+sub nav_tmpl  { slurp('templ-nav.html', binmode => 'utf8'); }
+sub hero_tmpl { slurp('templ-index.hero.html', binmode => 'utf8'); }
+sub esc { my ($s) = @_; $s =~ s/&/&amp;/g; $s =~ s/</&lt;/g; $s =~ s/>/&gt;/g; $s =~ s/"/&quot;/g; $s; }
+
+# generated cover art: deterministic per slug (no cover images in the articles)
+sub art_style {
+  my ($link) = @_;
+  my $h = 7;
+  $h = ($h * 131 + ord($_)) % 100003 for split //, $link;
+  sprintf '--h:%d;--x:%d%%;--y:%d%%;--x2:%d%%;--y2:%d%%',
+    $h % 360, 10 + $h % 70, 10 + ($h >> 3) % 60, 20 + ($h >> 5) % 70, 20 + ($h >> 7) % 60;
+}
+sub icon_for { my ($tag) = @_; esc($glyph{$tag} // uc(substr($tag || 'dbks', 0, 2))); }
+
+# first paragraph of the markdown, flattened to plain text, as the dek
+sub dek_for {
+  my ($md) = @_;
+  for my $p (split /\n\s*\n/, $md) {
+    next if $p =~ /^\s*(```|#|!\[|<|\||[-*]\s|\d+\.\s|>)/;
+    $p =~ s/^\s+//;
+    $p =~ s/^[^\n]{1,25}(?<![.!?:])\n(?=\S)//;   # drop a bare subtitle line sitting on top of the paragraph
+    $p =~ s/!?\[([^\]]*)\]\([^)]*\)/$1/g;
+    $p =~ s/[`*_]//g;
+    $p =~ s/\s+/ /g;
+    $p =~ s/^\s+|\s+$//g;
+    next if length($p) < 20;
+    if (length($p) > 150) {
+      $p = substr($p, 0, 150);
+      $p =~ s/\s+\S*$//;
+      $p =~ s/[\s,;:.\-]+$//;
+      $p .= '...';
+    }
+    return $p;
+  }
+  '';
+}
+
+
+my $SITE = 'https://deathbykeystroke.com';
+# tag pages that list the same posts as a topic page point their canonical at the topic page
+my %tag_canon = (rakudo => 'topics/raku.html', golang => 'topics/go.html');
+
+# <title>: the page's own title first; add the brand only if the whole thing stays short enough for a results page
+sub page_title {
+  my ($t) = @_;
+  my $b = ' | Death By Keystroke';
+  length($t) + length($b) <= 68 ? $t . $b : $t;
+}
+sub unesc { my ($s) = @_; $s =~ s/&lt;/</g; $s =~ s/&gt;/>/g; $s =~ s/&quot;/"/g; $s =~ s/&amp;/&/g; $s; }
+
+sub jenc { my ($d) = @_; my $j = JSON::PP->new->canonical->encode($d); $j =~ s{</}{<\\/}g; $j; }
+
+# canonical + Open Graph + Twitter card + JSON-LD, built from the page's own <title>/description
+sub add_seo {
+  my ($html, $path, %o) = @_;
+  my ($title) = $html =~ m{<title>(.*?)</title>}s;
+  my ($desc)  = $html =~ m{name="description" content="(.*?)"}s;
+  ($title, $desc) = (esc(unesc($title // '')), esc(unesc($desc // '')));
+  if ($o{noindex}) { my $r = '<meta name="robots" content="noindex" />'; $html =~ s/\{\{seo\}\}/$r/; return $html; }
+  my $canon = $SITE . '/' . ($o{canonical} // $path);
+  my $img   = $SITE . ($o{img} // '/i/dbks.png');
+  my $kind  = $o{kind} // 'website';
+  my @m = (
+    qq{<link rel="canonical" href="$canon" />},
+    qq{<meta property="og:site_name" content="Death By Keystroke" />},
+    qq{<meta property="og:type" content="$kind" />},
+    qq{<meta property="og:title" content="$title" />},
+    qq{<meta property="og:description" content="$desc" />},
+    qq{<meta property="og:url" content="$canon" />},
+    qq{<meta property="og:image" content="$img" />},
+    qq{<meta name="twitter:card" content="summary_large_image" />},
+    qq{<meta name="twitter:title" content="$title" />},
+    qq{<meta name="twitter:description" content="$desc" />},
+    qq{<meta name="twitter:image" content="$img" />},
+  );
+  push @m, '<meta name="robots" content="noindex" />' if $o{noindex};
+  push @m, qq{<link rel="preload" as="image" href="$o{post}{img}" fetchpriority="high" />} if $kind eq 'article' && $o{post} && $o{post}{img};
+  my $ld;
+  if ($kind eq 'article' && $o{post}) {
+    $ld = { '@context' => 'https://schema.org', '@type' => 'BlogPosting',
+            headline => $o{post}{title}, datePublished => $o{post}{date},
+            author => { '@type' => 'Person', name => 'tony-o' },
+            image => $img, url => $canon, mainEntityOfPage => $canon };
+  } elsif ($path eq '') {
+    $ld = { '@context' => 'https://schema.org', '@type' => 'WebSite', name => 'Death By Keystroke', url => "$SITE/" };
+  }
+  push @m, '<script type="application/ld+json">' . jenc($ld) . '</script>' if $ld;
+  my $block = join "\n    ", @m;
+  $html =~ s/\{\{seo\}\}/$block/;
+  $html;
+}
+
+# topics: every article belongs to exactly one (go > raku > programming)
+my @topics = (['programming', 'Programming'], ['raku', 'Raku'], ['go', 'Go']);
+my %topic_label = map { $_->[0] => $_->[1] } @topics;
+sub topic_for {
+  my (@t) = @_;
+  return 'go'   if grep { $_ eq 'golang' } @t;
+  return 'raku' if grep { $_ eq 'rakudo' } @t;
+  'programming';
+}
+sub nav {
+  my ($active) = @_;
+  $active //= '';
+  my $cells = '<a class="cell" href="/">Death By Keystroke</a>';
+  for my $t (map { $_->[0] } @topics) {
+    $cells .= sprintf '<a class="cell%s" href="/topics/%s.html">%s</a>', ($t eq $active ? ' on' : ''), $t, $topic_label{$t};
+  }
+  my $n = nav_tmpl;
+  my $section = $topic_label{$active} // '';
+  $n =~ s/\{\{cells\}\}/$cells/g;
+  $n =~ s/\{\{section\}\}/$section/g;
+  $n;
+}
+
+# cover art: docs/i/art/<article-basename>.{png,jpg,jpeg,webp,svg}; else the generated glyph tile
+sub art_img {
+  my ($base) = @_;
+  for my $e (qw(webp jpg jpeg png svg)) { return "/i/art/$base.$e" if -f "docs/i/art/$base.$e"; }
+  undef;
+}
+sub art_html {
+  my ($p, $mode) = @_;
+  $mode //= 'card';
+  return '<span class="glyph">' . icon_for($p->{tag}) . '</span>' unless $p->{img};
+  return '' if $mode eq 'banner';
+  my $alt  = $mode eq 'banner' ? esc($p->{title}) : '';
+  my $load = $mode eq 'card' ? 'loading="lazy"' : 'loading="eager" fetchpriority="high"';
+  qq{<img src="$p->{img}" alt="$alt" width="1216" height="832" $load />};
+}
+
+sub card {
+  my ($p) = @_;
+  my $t = index_cnt;
+  $t =~ s/\{\{style\}\}/art_style($p->{link})/ge;
+  $t =~ s/\{\{art\}\}/art_html($p)/ge;
+  $t =~ s/\{\{artclass\}\}/$p->{img} ? ' img' : ''/ge;
+  $t =~ s/\{\{dek\}\}/esc($p->{dek})/ge;
+  $t =~ s/\{\{link\}\}/$p->{link}/g;
+  $t =~ s/\{\{date\}\}/$p->{date}/g;
+  $t =~ s/\{\{title\}\}/$p->{title}/g;
+  $t =~ s/\{\{tag\}\}/$p->{tag}/g;
+  $t;
+}
+sub hero {
+  my ($p) = @_;
+  my $t = hero_tmpl;
+  $t =~ s/\{\{style\}\}/art_style($p->{link})/ge;
+  $t =~ s/\{\{art\}\}/art_html($p, 'hero')/ge;
+  $t =~ s/\{\{artclass\}\}/$p->{img} ? ' img' : ''/ge;
+  $t =~ s/\{\{dek\}\}/esc($p->{dek})/ge;
+  $t =~ s/\{\{link\}\}/$p->{link}/g;
+  $t =~ s/\{\{date\}\}/$p->{date}/g;
+  $t =~ s/\{\{title\}\}/$p->{title}/g;
+  $t =~ s/\{\{tag\}\}/$p->{tag}/g;
+  $t;
+}
+
 my $regen = ($ARGV[0]//'') =~ m{^-f|--force$} ? 1 : 0;
+my @posts;
 
 # article gen
 foreach my $article (reverse sort @articles) {
   my ($title, $slug, $tagstr, $data, $newfn, $templ, $date, $html, @linktags) = ((split "\n", slurp($article, binmode => 'utf8'), 4), $article, article_tmpl);
   $newfn =~ s/\.md$/.html/g;
+  # line 4 of the article, when it has text, is its description; the body starts after it
+  my $desc;
+  if ($data =~ s/\A([^\n]+)\n//) { $desc = $1; $desc =~ s/^\s+|\s+$//g; undef $desc if $desc eq ''; }
   $date  = substr $article, 9, 8;
   $date  = join('-', substr($date, 0, 4), substr($date, 4, 2), substr($date, 6, 2));
 
-  push @links,  $newfn;
-  push @dates,  $date;
-  push @titles, $title;
-  
-  foreach my $tag (split ',', $tagstr) {
-    $tag =~ s/^\s*|\s*$//g;
-    next if $tag eq '';
-    push $tags{$tag}->{links}->@*, $newfn;
-    push $tags{$tag}->{dates}->@*, $date;
-    push $tags{$tag}->{titles}->@*, $title;
+  my @tl = grep { $_ ne '' } map { s/^\s*|\s*$//gr } split ',', $tagstr;
+  my ($base) = $article =~ m{([^/]+)\.md$};
+  my $post = { link => $newfn, date => $date, title => $title, tag => ($tl[0] // ''), dek => ($desc // dek_for($data)), desc => $desc,
+               topic => topic_for(@tl), img => art_img($base) };
+  push @posts, $post;
+
+  foreach my $tag (@tl) {
+    push $tags{$tag}->@*, $post;
     push @linktags, '<a href="/tags/'.$tag.'.html">'.$tag.'</a>';
   }
 
@@ -73,6 +238,13 @@ foreach my $article (reverse sort @articles) {
   $html = render $data;
 
   my $lt = join(', ', @linktags);
+  $templ =~ s/\{\{nav\}\}/nav($post->{topic})/ge;
+  $templ =~ s/\{\{pagetitle\}\}/esc(page_title($title))/ge;
+  $templ =~ s/\{\{style\}\}/art_style($newfn) . ($post->{img} ? ";--art:url('$post->{img}')" : '')/ge;
+  $templ =~ s/\{\{art\}\}/art_html($post, 'banner')/ge;
+  $templ =~ s/\{\{artclass\}\}/$post->{img} ? ' img' : ''/ge;
+  $templ =~ s/\{\{dek\}\}/esc($post->{dek})/ge;
+  $templ =~ s/\{\{desc\}\}/esc($post->{desc} \/\/ $title)/ge;
   $templ =~ s/\{\{date\}\}/$date/g;
   $templ =~ s/\{\{slug\}\}/$slug/g;
   $templ =~ s/\{\{link\}\}/$newfn/g;
@@ -81,38 +253,64 @@ foreach my $article (reverse sort @articles) {
   $templ =~ s/\{\{content\}\}/$html/g;
   $templ =~ s/\{\{taglinks\}\}/$lt/g;
 
+  $templ = add_seo($templ, $newfn, kind => 'article', img => $post->{img}, post => $post);
   printf "docs/articles/%s, slug:%s,tag=%s,len=%d\n", $newfn, $slug, $tagstr, length($templ);
   spurt "./docs/$newfn", $templ;
 }
 
-# index gen
-my $index   = index_tmpl;
-my $content = '';
-for my $idx (0..@titles - 1) {
-  my $templ = index_cnt;
-  $templ   =~ s/\{\{link\}\}/$links[$idx]/g;
-  $templ   =~ s/\{\{date\}\}/$dates[$idx]/g;
-  $templ   =~ s/\{\{title\}\}/$titles[$idx]/g;
-  $content .= "\n" . $templ;
+# index gen: newest post is the hero, then one section per topic (newest topic first)
+my $index = index_tmpl;
+my ($first, @rest) = @posts;
+my %by;
+push $by{$_->{topic}}->@*, $_ for @rest;
+my %total;
+$total{$_->{topic}}++ for @posts;
+my $LIMIT = 20;
+my $sections = '';
+for my $t (sort { $by{$b}[0]{date} cmp $by{$a}[0]{date} } grep { $by{$_} } map { $_->[0] } @topics) {
+  my @all  = $by{$t}->@*;
+  my @show = @all[0 .. ($#all < $LIMIT - 1 ? $#all : $LIMIT - 1)];
+  my $more = $total{$t} > @show ? "See all $total{$t}" : 'See all';
+  $sections .= sprintf qq{      <section class="topic">\n        <div class="sechead"><h2>%s</h2><a href="/topics/%s.html">%s &rarr;</a></div>\n        <div class="cards">\n%s\n        </div>\n      </section>\n},
+    $topic_label{$t}, $t, $more, join("\n", map { card($_) } @show);
 }
-$index =~ s/\{\{content\}\}/$content/g;
+$index =~ s/\{\{nav\}\}/nav()/ge;
+$index =~ s/\{\{hero\}\}/hero($first)/ge;
+$index =~ s/\{\{sections\}\}/$sections/g;
+$index = add_seo($index, '');
 spurt "./docs/index.html", $index;
+
+# topic pages: every post in the topic
+mkdir 'docs/topics' unless -d 'docs/topics';
+foreach my $t (map { $_->[0] } @topics) {
+  my $templ   = tags_tmpl;
+  my $content = join "\n", map { card($_) } grep { $_->{topic} eq $t } @posts;
+  $templ =~ s/\{\{nav\}\}/nav($t)/ge;
+  $templ =~ s/\{\{content\}\}/$content/g;
+  $templ =~ s/\{\{pagetitle\}\}/esc(page_title("$topic_label{$t} articles"))/ge;
+  $templ =~ s/\{\{tag\}\}/$topic_label{$t}/g;
+  $templ = add_seo($templ, "topics/$t.html");
+  spurt "./docs/topics/$t.html", $templ;
+}
 
 # tag gen
 foreach my $tag (sort keys %tags) {
   my $templ   = tags_tmpl;
-  my $content = '';
-
-  foreach my $idx (0..$tags{$tag}->{links}->@* - 1) {
-    my $templ_row = index_cnt;
-    $templ_row   =~ s/\{\{link\}\}/$tags{$tag}->{links}->[$idx]/g;
-    $templ_row   =~ s/\{\{date\}\}/$tags{$tag}->{dates}->[$idx]/g;
-    $templ_row   =~ s/\{\{title\}\}/$tags{$tag}->{titles}->[$idx]/g;
-    $content     .= "\n" . $templ_row;
-  }
+  my $content = join "\n", map { card($_) } $tags{$tag}->@*;
+  $templ =~ s/\{\{nav\}\}/nav($tag)/ge;
   $templ =~ s/\{\{content\}\}/$content/g;
+  $templ =~ s/\{\{pagetitle\}\}/esc(page_title("$tag articles"))/ge;
   $templ =~ s/\{\{tag\}\}/$tag/g;
+  $templ = add_seo($templ, "tags/$tag.html", canonical => $tag_canon{$tag});
   spurt "./docs/tags/$tag.html", $templ;
+}
+
+# 404
+{
+  my $t = slurp('templ-404.html', binmode => 'utf8');
+  $t =~ s/\{\{nav\}\}/nav()/ge;
+  $t = add_seo($t, '404.html', noindex => 1);
+  spurt "./docs/404.html", $t;
 }
 
 # sitemap
@@ -121,6 +319,8 @@ sub rglob {
   glob("$dir/*"), map { rglob($_); } grep { -d $_ && $_ ne '.' && $_ ne '..' && $_ ne $dir } glob("$dir/*"); 
 }
 my @docs = grep { -f $_ && $_ =~ m{\.html$} } rglob('docs');
-spurt "./docs/sitemap.txt", join("\n", @docs);
+my %skip = map { ("docs/tags/$_.html" => 1) } keys %tag_canon;
+spurt "./docs/sitemap.txt", join("\n", map { my $u = $_; $u =~ s{^docs/}{$SITE/}; $u =~ s{/index\.html$}{/}; $u }
+                                        grep { $_ ne 'docs/404.html' && !$skip{$_} } sort @docs) . "\n";
 
 printf "WARNING: unused files:\n%s\n", join("\n", grep { $_ !~ m/^\.\/docs\/\d+\.html$/ && $files{$_} == 0 } sort keys %files) if grep { $_ !~ m/^\.\/docs\/\d+\.html$/ && $files{$_} == 0 } keys %files;

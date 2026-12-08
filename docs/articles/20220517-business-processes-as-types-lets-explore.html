@@ -1,26 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>dbks - Business Processes as Types, Let's Explore</title>
-   	<meta name="description" content="Business Processes as Types, Let's Explore" />
+    <title>Business Processes as Types, Let's Explore | Death By Keystroke</title>
+   	<meta name="description" content="Modeling business processes as types in Go so the steps chain together readably, without a pile of repeated error checks." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type" />
     <meta content="utf-8" http-equiv="encoding" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.2.0/styles/base16/danqing.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Big+Shoulders+Display:wght@900&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" />
+    <link rel="canonical" href="https://deathbykeystroke.com/articles/20220517-business-processes-as-types-lets-explore.html" />
+    <meta property="og:site_name" content="Death By Keystroke" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Business Processes as Types, Let's Explore | Death By Keystroke" />
+    <meta property="og:description" content="Modeling business processes as types in Go so the steps chain together readably, without a pile of repeated error checks." />
+    <meta property="og:url" content="https://deathbykeystroke.com/articles/20220517-business-processes-as-types-lets-explore.html" />
+    <meta property="og:image" content="https://deathbykeystroke.com/i/art/20220517-business-processes-as-types-lets-explore.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Business Processes as Types, Let's Explore | Death By Keystroke" />
+    <meta name="twitter:description" content="Modeling business processes as types in Go so the steps chain together readably, without a pile of repeated error checks." />
+    <meta name="twitter:image" content="https://deathbykeystroke.com/i/art/20220517-business-processes-as-types-lets-explore.jpg" />
+    <link rel="preload" as="image" href="/i/art/20220517-business-processes-as-types-lets-explore.jpg" fetchpriority="high" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"tony-o"},"datePublished":"2022-05-17","headline":"Business Processes as Types, Let's Explore","image":"https://deathbykeystroke.com/i/art/20220517-business-processes-as-types-lets-explore.jpg","mainEntityOfPage":"https://deathbykeystroke.com/articles/20220517-business-processes-as-types-lets-explore.html","url":"https://deathbykeystroke.com/articles/20220517-business-processes-as-types-lets-explore.html"}</script>
     <link rel="stylesheet" href="/s/style.css" />
   </head>
-  <body>
-    <div id="title">
-      <a href="/"><img alt="dbks logo" src="/i/dbks.png" /></a> <a href="/"><h1>deathbykeystroke</h1></a>
+  <body class="post" style="--h:201;--x:11%;--y:20%;--x2:72%;--y2:35%;--art:url('/i/art/20220517-business-processes-as-types-lets-explore.jpg')">
+    <nav class="topbar"><a class="cell" href="/">Death By Keystroke</a><a class="cell" href="/topics/programming.html">Programming</a><a class="cell" href="/topics/raku.html">Raku</a><a class="cell on" href="/topics/go.html">Go</a></nav>
+    <div class="subbar">
+      <a class="logo" href="/">DBKS</a>
+      <span class="section">Go</span>
+      <span class="spacer"></span>
+      <a href="https://github.com/tony-o">GitHub</a>
+      <a href="https://twitter.com/oynoto">Twitter</a>
+      <a class="pill" href="https://www.patreon.com/oynot">Patreon</a>
     </div>
-    <div id="article">
-      <h1>Business Processes as Types, Let's Explore</h1>
-      <h6>// date:  2022-05-17</h6>
-      <h6>// filed: <a href="/tags/golang.html">golang</a>, <a href="/tags/programming.html">programming</a></h6>
-      <h6>// <a href="https://deathbykeystroke.com/articles/20220517-business-processes-as-types-lets-explore.html">perma</a></h6>
-      <br/>
 
-      <p>A conversation arose where business processes <em>as</em> type safe
+    <header id="posthead" class=" img">
+      <h1>Business Processes as Types, Let's Explore</h1>
+      <p class="dek">Modeling business processes as types in Go so the steps chain together readably, without a pile of repeated error checks.</p>
+      <div class="byline">
+        <h6>// date:  <time datetime="2022-05-17">2022-05-17</time></h6>
+        <h6>// filed: <a href="/tags/golang.html">golang</a>, <a href="/tags/programming.html">programming</a></h6>
+        <h6>// <a href="https://deathbykeystroke.com/articles/20220517-business-processes-as-types-lets-explore.html">perma</a></h6>
+      </div>
+    </header>
+    <div id="banner" class=" img"></div>
+    <div id="article">
+<p>A conversation arose where business processes <em>as</em> type safe
 mutators is possible but too complicated to do in practice. It doesn't
 have to be and, in fact, isn't that difficult to do if you spend some
 time thinking prior to hamfisting the keyboard.</p>
@@ -35,7 +61,7 @@ minutes trying to understand what the author is thinking.</p>
 <li>ergonomics</li>
 <li>no more <code>if err != nil ...</code> litter</li>
 </ol>
-<h2 id="building-a-foundation">Building a Foundation</h2>
+<h3 id="building-a-foundation">Building a Foundation</h3>
 <p>We need a different way of thinking about our problems, it's very
 familiar but a weird concept in programming to think: "we'll try to do
 <em>something</em>, see if there's an error, try to do <em>something
@@ -57,25 +83,25 @@ some are better at it than others, in go we can write our own
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    RIGHT</span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="op">)</span></span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="kw">type</span> Either<span class="op">[</span>L<span class="op">,</span> R any<span class="op">]</span> <span class="kw">struct</span> <span class="op">{</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="kw">type</span> Either<span class="op">[</span>L<span class="op">,</span> R <span class="dt">any</span><span class="op">]</span> <span class="kw">struct</span> <span class="op">{</span></span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    isLeft <span class="dt">bool</span></span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    left   L</span>
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    right  R</span>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="kw">type</span> EitherInterface<span class="op">[</span>L<span class="op">,</span> R any<span class="op">]</span> <span class="kw">interface</span> <span class="op">{</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="kw">type</span> EitherInterface<span class="op">[</span>L<span class="op">,</span> R <span class="dt">any</span><span class="op">]</span> <span class="kw">interface</span> <span class="op">{</span></span>
 <span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    Which<span class="op">()</span> WHICH</span>
 <span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    Left<span class="op">()</span> L</span>
 <span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    Right<span class="op">()</span> R</span>
 <span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
 <span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="kw">func</span> Left<span class="op">[</span>L<span class="op">,</span> R any<span class="op">](</span>l L<span class="op">)</span> Either<span class="op">[</span>L<span class="op">,</span> R<span class="op">]</span> <span class="op">{</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="kw">func</span> Left<span class="op">[</span>L<span class="op">,</span> R <span class="dt">any</span><span class="op">](</span>l L<span class="op">)</span> Either<span class="op">[</span>L<span class="op">,</span> R<span class="op">]</span> <span class="op">{</span></span>
 <span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> Either<span class="op">[</span>L<span class="op">,</span> R<span class="op">]{</span></span>
 <span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>        isLeft<span class="op">:</span> <span class="ot">true</span><span class="op">,</span></span>
 <span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>        left<span class="op">:</span>   l<span class="op">,</span></span>
 <span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
 <span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="kw">func</span> Right<span class="op">[</span>L<span class="op">,</span> R any<span class="op">](</span>r R<span class="op">)</span> Either<span class="op">[</span>L<span class="op">,</span> R<span class="op">]</span> <span class="op">{</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="kw">func</span> Right<span class="op">[</span>L<span class="op">,</span> R <span class="dt">any</span><span class="op">](</span>r R<span class="op">)</span> Either<span class="op">[</span>L<span class="op">,</span> R<span class="op">]</span> <span class="op">{</span></span>
 <span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> Either<span class="op">[</span>L<span class="op">,</span> R<span class="op">]{</span></span>
 <span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>        right<span class="op">:</span> r<span class="op">,</span></span>
 <span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
@@ -101,7 +127,7 @@ for this article we're going to assume that once our object is in the
 <code>RIGHT</code> branch we do not want to further process. It also
 takes advantage of generics so that you do not have to write the same
 code over again with all of your types.</p>
-<h2 id="business-processes">Business Processes</h2>
+<h3 id="business-processes">Business Processes</h3>
 <figure>
 <img src="/i/bp.png" alt="Order Fulfillment Process" />
 <figcaption aria-hidden="true">Order Fulfillment Process</figcaption>
@@ -248,7 +274,7 @@ everything as: <code>.Quantity.Procure.Ship.Invoice</code> and no matter
 what state our order is in, if the item is unattainable or not
 available, <em>nothing</em> happens to the inventory, and no invoice
 will be generated.</p>
-<h2 id="putting-our-design-to-use">Putting Our Design to Use</h2>
+<h3 id="putting-our-design-to-use">Putting Our Design to Use</h3>
 <p>Let's write a test to see if we get what we expect, in
 <code>main.go</code>:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode go"><code class="sourceCode go"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">package</span> main</span>
@@ -332,7 +358,6 @@ thinking clearly.</p>
 thinking is possible in most languages but it does require some
 forethought about the what the process is and what data is needed
 throughout the chain.</p>
-
 
     </div>
     <div id="footer">

@@ -1,6 +1,7 @@
 fez|zef - a raku ecosystem and auth
 fezzef---a-raku-ecosystem-and-auth
 programming, rakudo
+Introducing fez and the zef ecosystem for Raku: why a new module ecosystem, how it runs on S3, Lambda and CloudFront, and how to start uploading.
 
 fez is a utility for interacting with the zef ecosystem.  you can think of it as the opposite of zef. zef downloads distributions and installs them and fez uploads making them available to zef.
 

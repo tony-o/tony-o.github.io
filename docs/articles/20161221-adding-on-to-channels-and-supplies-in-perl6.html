@@ -1,40 +1,66 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>dbks - Adding on to Channels and Supplies in Perl6</title>
-   	<meta name="description" content="Adding on to Channels and Supplies in Perl6" />
+    <title>Adding on to Channels and Supplies in Perl6 | Death By Keystroke</title>
+   	<meta name="description" content="Adding jQuery-style .on() event handlers to Perl 6 Channels and Supplies with Event::Emitter, and how the Channel and Supply versions differ." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type" />
     <meta content="utf-8" http-equiv="encoding" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.2.0/styles/base16/danqing.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Big+Shoulders+Display:wght@900&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" />
+    <link rel="canonical" href="https://deathbykeystroke.com/articles/20161221-adding-on-to-channels-and-supplies-in-perl6.html" />
+    <meta property="og:site_name" content="Death By Keystroke" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Adding on to Channels and Supplies in Perl6 | Death By Keystroke" />
+    <meta property="og:description" content="Adding jQuery-style .on() event handlers to Perl 6 Channels and Supplies with Event::Emitter, and how the Channel and Supply versions differ." />
+    <meta property="og:url" content="https://deathbykeystroke.com/articles/20161221-adding-on-to-channels-and-supplies-in-perl6.html" />
+    <meta property="og:image" content="https://deathbykeystroke.com/i/art/20161221-adding-on-to-channels-and-supplies-in-perl6.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Adding on to Channels and Supplies in Perl6 | Death By Keystroke" />
+    <meta name="twitter:description" content="Adding jQuery-style .on() event handlers to Perl 6 Channels and Supplies with Event::Emitter, and how the Channel and Supply versions differ." />
+    <meta name="twitter:image" content="https://deathbykeystroke.com/i/art/20161221-adding-on-to-channels-and-supplies-in-perl6.jpg" />
+    <link rel="preload" as="image" href="/i/art/20161221-adding-on-to-channels-and-supplies-in-perl6.jpg" fetchpriority="high" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"tony-o"},"datePublished":"2016-12-21","headline":"Adding on to Channels and Supplies in Perl6","image":"https://deathbykeystroke.com/i/art/20161221-adding-on-to-channels-and-supplies-in-perl6.jpg","mainEntityOfPage":"https://deathbykeystroke.com/articles/20161221-adding-on-to-channels-and-supplies-in-perl6.html","url":"https://deathbykeystroke.com/articles/20161221-adding-on-to-channels-and-supplies-in-perl6.html"}</script>
     <link rel="stylesheet" href="/s/style.css" />
   </head>
-  <body>
-    <div id="title">
-      <a href="/"><img alt="dbks logo" src="/i/dbks.png" /></a> <a href="/"><h1>deathbykeystroke</h1></a>
+  <body class="post" style="--h:315;--x:35%;--y:19%;--x2:27%;--y2:76%;--art:url('/i/art/20161221-adding-on-to-channels-and-supplies-in-perl6.jpg')">
+    <nav class="topbar"><a class="cell" href="/">Death By Keystroke</a><a class="cell" href="/topics/programming.html">Programming</a><a class="cell on" href="/topics/raku.html">Raku</a><a class="cell" href="/topics/go.html">Go</a></nav>
+    <div class="subbar">
+      <a class="logo" href="/">DBKS</a>
+      <span class="section">Raku</span>
+      <span class="spacer"></span>
+      <a href="https://github.com/tony-o">GitHub</a>
+      <a href="https://twitter.com/oynoto">Twitter</a>
+      <a class="pill" href="https://www.patreon.com/oynot">Patreon</a>
     </div>
-    <div id="article">
-      <h1>Adding on to Channels and Supplies in Perl6</h1>
-      <h6>// date:  2016-12-21</h6>
-      <h6>// filed: <a href="/tags/programming.html">programming</a>, <a href="/tags/rakudo.html">rakudo</a></h6>
-      <h6>// <a href="https://deathbykeystroke.com/articles/20161221-adding-on-to-channels-and-supplies-in-perl6.html">perma</a></h6>
-      <br/>
 
-      <p>Channels and supplies are perl6's way of implementing the Oberserver
+    <header id="posthead" class=" img">
+      <h1>Adding on to Channels and Supplies in Perl6</h1>
+      <p class="dek">Adding jQuery-style .on() event handlers to Perl 6 Channels and Supplies with Event::Emitter, and how the Channel and Supply versions differ.</p>
+      <div class="byline">
+        <h6>// date:  <time datetime="2016-12-21">2016-12-21</time></h6>
+        <h6>// filed: <a href="/tags/programming.html">programming</a>, <a href="/tags/rakudo.html">rakudo</a></h6>
+        <h6>// <a href="https://deathbykeystroke.com/articles/20161221-adding-on-to-channels-and-supplies-in-perl6.html">perma</a></h6>
+      </div>
+    </header>
+    <div id="banner" class=" img"></div>
+    <div id="article">
+<p>Channels and supplies are perl6's way of implementing the Oberserver
 pattern. There's some significant differences behind the scenes of the
 two but both can be used to implement a <code>jQuery.on("event"</code>
 like experience for the user. Not a jQuery fan? Don't you worry your
 pretty little head because this is perl6 and it's much more fun than
 whatever you thought.</p>
-<h2 id="why">Why?</h2>
+<h3 id="why">Why?</h3>
 <p>Uhh, why do we want this?</p>
 <p>This adds some sugar to the basic reactive constructs and it makes
 the passing of messages a lot more friendly, readable, and
 manageable.</p>
-<h2 id="what-in-heck-does-that-look-like">What in Heck Does that Look
-Like?</h2>
+<h3 id="what-in-heck-does-that-look-like">What in Heck Does that Look
+Like?</h3>
 <p>Let's have an example and then we'll dissect it.</p>
-<h3 id="a-basic-example">A Basic Example</h3>
+<h4 id="a-basic-example">A Basic Example</h4>
 <div class="sourceCode" id="cb1"><pre
 class="sourceCode perl"><code class="sourceCode perl"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">use</span> <span class="fu">Event::Emitter</span>;</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">my</span> <span class="fu">Event::Emitter</span> <span class="dt">$e</span> .= new;</span>
@@ -88,19 +114,19 @@ block.</p>
 <p>If that seems pretty basic, it is. But little things like this add up
 over time and help keep things manageable. Prepare yourself for more
 convenience.</p>
-<h3 id="the-sugar">The Sugar</h3>
+<h4 id="the-sugar">The Sugar</h4>
 <p><em>Do you want ants? This is how you get ants.</em></p>
 <p>So, now we're looking for more value in something like this. Here it
 is: you can inherit from the <code>Event::Emitter::Role::Template</code>
 (or roll your own) and then your classes will automatically inherit
 these <code>on</code> events.</p>
-<h5 id="example">Example</h5>
+<h6 id="example">Example</h6>
 <div class="sourceCode" id="cb4"><pre
 class="sourceCode perl"><code class="sourceCode perl"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">use</span> <span class="fu">Event::Emitter</span>::<span class="fu">Role</span>::<span class="fu">Template</span>;</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>class ZefClass does <span class="fu">Event::Emitter</span>::<span class="fu">Role</span>::<span class="fu">Template</span> {</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  submethod TWEAK {</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="wa">$!</span><span class="dt">event</span><span class="ot">-e</span>mitter.on(<span class="ot">&quot;</span><span class="st">fresh</span><span class="ot">&quot;</span>, -&gt; <span class="dt">$data</span> {</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="wa">$!</span><span class="dt">event</span>-emitter.on(<span class="ot">&quot;</span><span class="st">fresh</span><span class="ot">&quot;</span>, -&gt; <span class="dt">$data</span> {</span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>      <span class="ot">&#39;</span><span class="ss">Aint that the freshness</span><span class="ot">&#39;</span>.<span class="fu">say</span>;</span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    });</span>
 <span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  }</span>
@@ -130,8 +156,8 @@ modules 2 years from now and debugging an issue where a
 <code>Supplier</code> is given an event and some data and digging
 through that 600 lines of <code>given</code>/<code>when</code>.</p>
 <p>Worse, imagine debugging someone else's.</p>
-<h2 id="a-quick-note-on-channel-vs-supply">A Quick Note on
-<code>Channel</code> vs <code>Supply</code></h2>
+<h3 id="a-quick-note-on-channel-vs-supply">A Quick Note on
+<code>Channel</code> vs <code>Supply</code></h3>
 <p>The <code>Channel</code> and <code>Supply</code> thing can take some
 getting used to for newcomers. The quick and dirty is that a
 <code>Channel</code> will distribute the event to only
@@ -181,7 +207,6 @@ abc
   block matches: empty event
   regex matches: abc
   block matches: abc</code></pre>
-
 
     </div>
     <div id="footer">

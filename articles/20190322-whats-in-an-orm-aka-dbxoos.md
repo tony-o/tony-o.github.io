@@ -1,6 +1,7 @@
 What's in an ORM, aka DB::Xoos
 whats-in-an-orm-aka-dbxoos
 programming, rakudo, database
+A tour of DB::Xoos, a Raku ORM: model your tables and relations, add validation and helper methods, then load CSV data and query it.
 
 Using an ORM makes your code look a little cleaner.  Today we can take a look at Xoos, an ORM aimed at making your life simpler, your code cleaner, and not getting in the way of your development.
 

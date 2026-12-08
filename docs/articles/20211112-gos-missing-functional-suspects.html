@@ -1,33 +1,59 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>dbks - Go's Missing Functional Suspects</title>
-   	<meta name="description" content="Go's Missing Functional Suspects" />
+    <title>Go's Missing Functional Suspects | Death By Keystroke</title>
+   	<meta name="description" content="Writing a Go code generator that produces foldl, foldr, map and filter for any type, since Go has no macros." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type" />
     <meta content="utf-8" http-equiv="encoding" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.2.0/styles/base16/danqing.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Big+Shoulders+Display:wght@900&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" />
+    <link rel="canonical" href="https://deathbykeystroke.com/articles/20211112-gos-missing-functional-suspects.html" />
+    <meta property="og:site_name" content="Death By Keystroke" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Go's Missing Functional Suspects | Death By Keystroke" />
+    <meta property="og:description" content="Writing a Go code generator that produces foldl, foldr, map and filter for any type, since Go has no macros." />
+    <meta property="og:url" content="https://deathbykeystroke.com/articles/20211112-gos-missing-functional-suspects.html" />
+    <meta property="og:image" content="https://deathbykeystroke.com/i/art/20211112-gos-missing-functional-suspects.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Go's Missing Functional Suspects | Death By Keystroke" />
+    <meta name="twitter:description" content="Writing a Go code generator that produces foldl, foldr, map and filter for any type, since Go has no macros." />
+    <meta name="twitter:image" content="https://deathbykeystroke.com/i/art/20211112-gos-missing-functional-suspects.jpg" />
+    <link rel="preload" as="image" href="/i/art/20211112-gos-missing-functional-suspects.jpg" fetchpriority="high" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"tony-o"},"datePublished":"2021-11-12","headline":"Go's Missing Functional Suspects","image":"https://deathbykeystroke.com/i/art/20211112-gos-missing-functional-suspects.jpg","mainEntityOfPage":"https://deathbykeystroke.com/articles/20211112-gos-missing-functional-suspects.html","url":"https://deathbykeystroke.com/articles/20211112-gos-missing-functional-suspects.html"}</script>
     <link rel="stylesheet" href="/s/style.css" />
   </head>
-  <body>
-    <div id="title">
-      <a href="/"><img alt="dbks logo" src="/i/dbks.png" /></a> <a href="/"><h1>deathbykeystroke</h1></a>
+  <body class="post" style="--h:214;--x:74%;--y:36%;--x2:41%;--y2:32%;--art:url('/i/art/20211112-gos-missing-functional-suspects.jpg')">
+    <nav class="topbar"><a class="cell" href="/">Death By Keystroke</a><a class="cell" href="/topics/programming.html">Programming</a><a class="cell" href="/topics/raku.html">Raku</a><a class="cell on" href="/topics/go.html">Go</a></nav>
+    <div class="subbar">
+      <a class="logo" href="/">DBKS</a>
+      <span class="section">Go</span>
+      <span class="spacer"></span>
+      <a href="https://github.com/tony-o">GitHub</a>
+      <a href="https://twitter.com/oynoto">Twitter</a>
+      <a class="pill" href="https://www.patreon.com/oynot">Patreon</a>
     </div>
-    <div id="article">
-      <h1>Go's Missing Functional Suspects</h1>
-      <h6>// date:  2021-11-12</h6>
-      <h6>// filed: <a href="/tags/golang.html">golang</a>, <a href="/tags/programming.html">programming</a></h6>
-      <h6>// <a href="https://deathbykeystroke.com/articles/20211112-gos-missing-functional-suspects.html">perma</a></h6>
-      <br/>
 
-      <p>When you first start learning functional programming you get all
+    <header id="posthead" class=" img">
+      <h1>Go's Missing Functional Suspects</h1>
+      <p class="dek">Writing a Go code generator that produces foldl, foldr, map and filter for any type, since Go has no macros.</p>
+      <div class="byline">
+        <h6>// date:  <time datetime="2021-11-12">2021-11-12</time></h6>
+        <h6>// filed: <a href="/tags/golang.html">golang</a>, <a href="/tags/programming.html">programming</a></h6>
+        <h6>// <a href="https://deathbykeystroke.com/articles/20211112-gos-missing-functional-suspects.html">perma</a></h6>
+      </div>
+    </header>
+    <div id="banner" class=" img"></div>
+    <div id="article">
+<p>When you first start learning functional programming you get all
 kinds of tools that challenge how you think about lists. You get things
 like <code>foldl</code>, <code>foldr</code>, <code>map</code>, and
 <code>filter</code>. Those things are really hard to stop using because
 they're <em>very</em> concise and clear in the way they function. Let's
 make a golang generator that gives us those four functions for any type
 in go!</p>
-<h2 id="writing-a-generator">Writing a Generator</h2>
+<h3 id="writing-a-generator">Writing a Generator</h3>
 <p>Go could have macros but it doesn't because there's no precompiler.
 Instead of a precompiler they wrote code that does what macros do but
 you have to run it manually before you run your code rather than just
@@ -55,7 +81,7 @@ what we want function wise.</p>
 <span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="st">import &quot;fmt&quot;</span></span>
 <span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="st">func main() {</span></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="st">  fmt.Printf(&quot;%d</span><span class="ch">\n</span><span class="st">&quot;, {{.Random}})</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="st">  fmt.Printf(&quot;%d\n&quot;, {{.Random}})</span></span>
 <span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="st">}</span></span>
 <span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="st">`</span></span>
 <span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
@@ -90,7 +116,7 @@ demo:</p>
 └── pkg
     └─── generators
          └── functional.go</code></pre>
-<h2 id="demo-structs">Demo Structs</h2>
+<h3 id="demo-structs">Demo Structs</h3>
 <p>Now let's make a demo struct we can do something functional with. In
 <code>pkg/mytypes/demo.go</code>:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode go"><code class="sourceCode go"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">package</span> mytypes</span>
@@ -104,7 +130,7 @@ demo:</p>
 <p>Now if you run <code>go generate pkg/mytypes/demo.go</code> you'll
 actually see a new file <code>main_random.go</code> that will still just
 spit out a random number. Let's fix that to do a filter.</p>
-<h2 id="implementing-filter">Implementing Filter</h2>
+<h3 id="implementing-filter">Implementing Filter</h3>
 <p>Focusing on <code>pkg/generators/functional.go</code> and modify a
 few things. First, the package needs to be fixed so change that the
 template does something more in the spirit of functional programming
@@ -234,7 +260,7 @@ all of your objects where the number is greater than three. In your own
 version you might even change the return type so that
 <code>.Filter</code> becomes chainable with some other stuff down the
 line.</p>
-<h3 id="map">Map</h3>
+<h4 id="map">Map</h4>
 <p>Map gets a little sticky. The return type is usually known to the
 programmer but go's compiler needs to know. This is where all that wonky
 stuff we did in the generator's <code>main</code> comes in handy. We can
@@ -271,7 +297,7 @@ you'll have two more functions in your package.</p>
 need some fold equivalents and we'll generate those in the
 <code>mytypes</code> package simply because this is a demo and you
 shouldn't be copy and pasting code blindly into your editor.</p>
-<h2 id="implementing-folds">Implementing Folds</h2>
+<h3 id="implementing-folds">Implementing Folds</h3>
 <p>So, create another generator file called
 <code>pkg/generators/folds.go</code> and let's modify functions
 <code>main</code> and <code>gen</code> to look like this:</p>
@@ -394,7 +420,6 @@ and if you notice the 1 in its own parens then you'll notice that the
 <code>+</code> is only done if the <em>next</em> value is evaluated.</p>
 <p>Okay, now boom slam.</p>
 <p>That's all for today!</p>
-
 
     </div>
     <div id="footer">

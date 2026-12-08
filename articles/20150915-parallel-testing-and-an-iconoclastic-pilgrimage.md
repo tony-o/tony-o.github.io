@@ -1,6 +1,7 @@
 Parallel Testing and an Iconoclastic Pilgrimage
 parallel-testing-and-an-iconoclastic-pilgrimage
 programming, rakudo
+Green is a Perl 6 test runner that replaces prove with parallel testing, even for groups of tests inside one file, and prints clean, readable failures.
 
 # This is an article about `Green`
 

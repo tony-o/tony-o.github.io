@@ -1,107 +1,458 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;500;600;700;800&display=swap');
+/* Light editorial front page: white paper, black ink, condensed headlines, serif deks, cover art.
+   Article pages: cream masthead, green section bar, white reading column.
+   Every text/background pair below is >= 4.5:1 (WCAG AA); the pairs were computed, not eyeballed. */
 
-* {
-  box-sizing:  border-box;
-}
-html, body {
-  min-height:  100%;
-  min-width:   100%;
-  font-size:   14pt;
-  font-family: monospace;
-  background:  #f1faee;
-  color:       #14213d;
-  margin:      0;
-  padding:     0;
+:root {
+  --cream:  #ffffff;   /* page (was tan #f7f3e6) */
+  --paper:  #f1f1f1;   /* article masthead */
+  --foot:   #f1f1f1;   /* footer */
+  --ink:    #0b0b0b;   /* text on any of the above: 15-19:1 */
+  --muted:  #4a4a4a;   /* deks, dates: 8:1 on cream, 7:1 on paper */
+  --accent: #b33a12;   /* hover color for text: 5.4:1 on cream, 5.9:1 on white */
+  --green:  #5dab5f;   /* section bar; text on it is always ink (7:1) */
+  --rule:   #0b0b0b;
+  --hair:   #d4d4d4;   /* decorative dividers only */
+  --head:   'Barlow Condensed', 'Arial Narrow', Impact, sans-serif;
+  --wide:   'Big Shoulders Display', 'Barlow Condensed', Impact, sans-serif;
+  --sans:   'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --serif:  'Newsreader', Georgia, 'Times New Roman', serif;
+  --mono:   ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --pad:    20px;
 }
 
-code { background: rgba(255,255,255,.8); }
+/* every page is dark: black page, warm cream text (the light palette above is only the fallback) */
+body.home, body.post {
+  --cream:  #050505;   /* page */
+  --ink:    #f1ede2;   /* text: 17:1 on the page */
+  --muted:  #b5b5b5;   /* deks, dates: 10:1 */
+  --accent: #ff8a5c;   /* hover: 8.8:1 */
+  --rule:   #f1ede2;
+  --hair:   #2c2c2c;   /* decorative dividers */
+  --paper:  #161616;   /* article header when a post has no cover image */
+}
+
+/* every page is dark, so scrollbars (including the ones on wide code blocks) should be too */
+:root { color-scheme: dark; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; min-height: 100%; }
+body {
+  font-family: var(--sans);
+  font-size:   15px;
+  line-height: 1.4;
+  background:  var(--cream);
+  color:       var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
 img { max-width: 100%; }
-pre { font-size: .8em; }
-pre > code { overflow-x: scroll; }
+a   { color: inherit; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
-/* colors
-// slate gray  #6B717E
-// mint cream  #E6EFE9
-// aero blue   #C5F4E0
-// xiketic     #14213d
-// flickr pink #457b9d
-*/
+/* ---------- top bar + logo bar ---------- */
 
-h1, h2, h3, h4, h5, h6 {
- font-family:    'Roboto Slab', sans-serif;
- font-weight:    300;
- text-transform: uppercase;
- color:          #6B717E;
+.topbar {
+  display:           grid;
+  grid-auto-flow:    column;
+  grid-auto-columns: 1fr;
+  background:        #050505;
+  border-bottom:     1px solid #f1ede2;
 }
-
-h1 { color: #14213d; }
-
-a {
-  color:       #457b9d;
-  font-weight: bold;
-}
-
-a:visited,
-a:hover {
-  color: #1d3557;
-}
-
-body > div#title,
-body > div#footer, 
-body > div#article, 
-body > div#articles {
-  width:   100%;
-  padding: 5% 10% 0 10%;
-}
-
-body > div#articles > table > tbody > tr {
-  cursor: pointer;
-}
-
-body > div#footer, 
-body > div#article,
-body > div#articles {
-  padding-top: 1em;
-}
-
-body > div#title > a > img {
-  height:         1.5em;
-  vertical-align: middle;
-}
-
-body > div#title > a > h1 {
-  display:         inline-block;
-  vertical-align:  middle;
-  font-size:       1.5em;
-  color:           #14213d;
+.topbar .cell {
+  padding:         6px var(--pad);
+  font-weight:     600;
+  font-size:       13px;
+  color:           #f1ede2;
   text-decoration: none;
+  border-right:    1px solid #f1ede2;
+}
+.topbar .cell:last-child { border-right: 0; }
+.topbar .cell:hover { text-decoration: underline; }
+.topbar .cell.on { background: var(--green); color: #0b0b0b; }
+
+.subbar {
+  display:     flex;
+  align-items: center;
+  gap:         20px;
+  padding:     10px var(--pad);
+  background:  var(--cream);
+  color:       var(--ink);
+  font-weight: 600;
+  font-size:   14px;
+}
+.subbar a { text-decoration: none; color: var(--ink); }
+.subbar a:hover { text-decoration: underline; }
+.subbar .spacer { flex: 1; }
+.subbar .logo {
+  font-family:    var(--wide);
+  font-weight:    900;
+  font-size:      30px;
+  line-height:    1;
+  letter-spacing: -0.01em;
+}
+.subbar .pill {
+  border:        1px solid var(--ink);
+  border-radius: 999px;
+  padding:       3px 10px;
+}
+body.post .subbar { background: var(--green); }
+body.post .subbar, body.post .subbar a { color: #0b0b0b; }
+body.post .subbar .pill { border-color: #0b0b0b; }
+
+/* ---------- giant wordmark ---------- */
+
+h1.wordmark { margin: 0; padding: 0 var(--pad); line-height: 0; }
+h1.wordmark svg { width: 100%; height: auto; display: block; }
+h1.wordmark text {
+  font-family: var(--wide);
+  font-weight: 900;
+  font-size:   200px;
+  fill:        var(--ink);
 }
 
-body > div#articles > table {
-  border-spacing:  0 1em;
-  border-collapse: separate;
-  width:           100%;
+/* ---------- cover art ---------- */
+
+.art {
+  position:        relative;
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  overflow:        hidden;
+  background:
+    radial-gradient(circle at var(--x) var(--y),   hsl(calc(var(--h) + 150) 90% 60%) 0 9%, transparent 9.5%),
+    radial-gradient(circle at var(--x2) var(--y2), hsl(calc(var(--h) + 30)  95% 62%) 0 14%, transparent 14.5%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,.10) 0 2px, transparent 2px 16px),
+    radial-gradient(circle at 30% 30%, hsl(calc(var(--h) + 20) 75% 52%), hsl(var(--h) 70% 22%) 90%);
+}
+.glyph {
+  font-family:    var(--wide);
+  font-weight:    900;
+  font-size:      6rem;
+  line-height:    1;
+  color:          #fff;
+  letter-spacing: -0.01em;
+  text-shadow:    4px 4px 0 rgba(0,0,0,.35);
+}
+.art img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- hero ---------- */
+
+#hero { padding: 20px var(--pad) 40px; }
+a.hero {
+  display:               grid;
+  grid-template-columns: 1fr 2fr;
+  gap:                   20px;
+  text-decoration:       none;
+  color:                 var(--ink);
+}
+a.hero .copy {
+  display:         flex;
+  flex-direction:  column;
+  justify-content: space-between;
+  gap:             24px;
+  padding-bottom:  12px;
+  border-bottom:   1px solid var(--rule);
+}
+a.hero .headline {
+  font-family:    var(--head);
+  font-weight:    600;
+  font-size:      clamp(2.4rem, 4.4vw, 4.4rem);
+  line-height:    1;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+}
+a.hero .dek {
+  font-family: var(--serif);
+  font-size:   1.25rem;
+  line-height: 1.3;
+  color:       var(--muted);
+}
+a.hero .art { min-height: 420px; aspect-ratio: 3 / 2; }
+a.hero .glyph { font-size: 14rem; }
+.by {
+  display:         flex;
+  justify-content: space-between;
+  align-items:     center;
+  font-size:       13px;
+  font-weight:     500;
+  color:           var(--ink);
+}
+a.hero:hover .headline, a.card:hover .headline {
+  color: var(--accent);
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px;
 }
 
-body > div#articles > table tr > td:first-child {
-  border-left: 1pt rgba(0,0,0,0) solid;
+.arrow {
+  display:         inline-flex;
+  align-items:     center;
+  justify-content: center;
+  flex:            none;
+  width:           22px;
+  height:          22px;
+  background:      var(--ink);
+  color:           var(--cream);
+  font-size:       12px;
+  line-height:     1;
 }
 
-body > div#articles > table tr:hover > td:first-child {
-  border-left-color: #1d3557;
-  border-right-color: #1d3557;
+/* ---------- card grid ---------- */
+
+#articles { padding: 0 var(--pad) 40px; }
+.cards {
+  display:               grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap:            40px;
+  border-top:            1px solid var(--rule);
+  padding-top:           20px;
+}
+a.card {
+  display:         flex;
+  flex-direction:  column;
+  text-decoration: none;
+  color:           var(--ink);
+  padding-bottom:  20px;
+  margin-bottom:   20px;
+  border-bottom:   1px solid var(--hair);
+}
+a.card .art { aspect-ratio: 3 / 2; margin-bottom: 18px; }
+a.card .row {
+  display:         flex;
+  justify-content: space-between;
+  align-items:     flex-start;
+  gap:             16px;
+  padding-bottom:  14px;
+  border-bottom:   1px dashed #8a8a8a;
+}
+a.card .headline {
+  font-family:    var(--head);
+  font-weight:    600;
+  font-size:      1.7rem;
+  line-height:    1.05;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+a.card .dek {
+  margin:      14px 0 16px;
+  font-family: var(--serif);
+  font-size:   1.05rem;
+  line-height: 1.35;
+  color:       var(--muted);
+  flex:        1;
+}
+a.card .by { font-size: 13px; }
+a.card .by span:last-child { color: var(--muted); font-size: 12px; }
+
+h1.tagtitle {
+  margin:         0;
+  padding:        28px 0 24px;
+  font-family:    var(--wide);
+  font-weight:    900;
+  font-size:      clamp(4rem, 14vw, 12rem);
+  line-height:    .9;
+  text-transform: uppercase;
+  color:          var(--ink);
 }
 
-body > div#articles > table td {
-  padding: .25em 0 .25em .5em;
-}
+/* ---------- topic sections ---------- */
 
-body > div#articles > table td.tag {
-  border-right: 1px #6B717E solid;
-  width:        20%;
+.topic { margin-top: 36px; }
+.sechead {
+  display:         flex;
+  justify-content: space-between;
+  align-items:     baseline;
+  padding:         20px 0 22px;
+  border-top:      1px solid var(--rule);
 }
+.sechead h2 {
+  margin:         0;
+  font-family:    var(--head);
+  font-weight:    600;
+  font-size:      3.4rem;
+  line-height:    1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color:          var(--ink);
+}
+.sechead a { font-weight: 600; font-size: 15px; text-decoration: none; color: var(--ink); }
+.sechead a:hover { text-decoration: underline; color: var(--accent); }
+.topic .cards { border-top: 0; padding-top: 0; }
 
-body > div#article > h1,
-body > div#article > h6 {
-  margin: 0;
+/* ---------- article page ---------- */
+
+body.post { background: var(--cream); color: var(--ink); }
+
+#posthead {
+  background: var(--paper);
+  color:      var(--ink);
+  padding:    48px var(--pad) 0;
+  text-align: center;
+}
+#posthead h1 {
+  max-width:      900px;
+  margin:         0 auto;
+  font-family:    var(--head);
+  font-weight:    700;
+  font-size:      clamp(2.3rem, 5.2vw, 3.8rem);
+  line-height:    1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+#posthead .dek {
+  max-width:   760px;
+  margin:      16px auto 22px;
+  font-family: var(--serif);
+  font-size:   1.45rem;
+  line-height: 1.3;
+  color:       var(--muted);
+}
+#posthead .byline {
+  max-width:   1000px;
+  margin:      0 auto;
+  padding:     14px 0 16px;
+  border-top:  1px solid var(--rule);
+  font-size:   14px;
+  font-weight: 500;
+  text-align:  left;
+}
+/* cover image as the header background; the scrim keeps white text >= 5:1 on even the brightest pixel */
+#posthead.img {
+  position:   relative;
+  isolation:  isolate;
+  overflow:   hidden;
+  color:      #fff;
+  padding:    88px var(--pad) 36px;
+  background: #222;
+}
+/* the image + scrim live on their own layer so only the picture is blurred, not the text */
+#posthead.img::before {
+  content:  '';
+  position: absolute;
+  inset:    -24px;                       /* bleed past the edges so the blur has no soft border */
+  z-index:  -1;
+  background:
+    linear-gradient(rgba(0,0,0,.58), rgba(0,0,0,.58)),
+    var(--art) center 35% / cover no-repeat;
+  filter:   blur(5px);
+}
+#posthead.img h1  { text-shadow: 0 2px 16px rgba(0,0,0,.35); }
+#posthead.img .dek { color: #fff; }
+#posthead.img .byline { border-top-color: rgba(255,255,255,.7); }
+#posthead.img .byline a { color: #fff; }
+#posthead .byline h6 { margin: 0; font: inherit; letter-spacing: 0; text-transform: none; color: inherit; }
+#posthead .byline a { text-decoration: underline; text-underline-offset: 2px; }
+
+#banner {
+  position:        relative;
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  height:          clamp(220px, 34vw, 460px);
+  margin:          0;
+  background:      var(--paper);
+  overflow:        hidden;
+}
+#banner::before {
+  content:  '';
+  position: absolute;
+  inset:    0 var(--pad);
+  background:
+    radial-gradient(circle at var(--x) var(--y),   hsl(calc(var(--h) + 150) 90% 60%) 0 5%, transparent 5.5%),
+    radial-gradient(circle at var(--x2) var(--y2), hsl(calc(var(--h) + 30)  95% 62%) 0 9%, transparent 9.5%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,.10) 0 2px, transparent 2px 16px),
+    radial-gradient(circle at 30% 30%, hsl(calc(var(--h) + 20) 75% 52%), hsl(var(--h) 70% 22%) 90%);
+}
+/* with a real cover image the header itself carries it (see #posthead.img); no separate banner */
+#banner.img { display: none; }
+#banner .glyph { position: relative; font-size: clamp(6rem, 18vw, 16rem); }
+
+#article {
+  max-width:   42rem;
+  margin:      0 auto;
+  padding:     48px var(--pad) 40px;
+  font-family: var(--serif);
+  font-size:   1.25rem;
+  line-height: 1.6;
+}
+#article h2, #article h3, #article h4, #article h5, #article h6 {
+  font-family:    var(--head);
+  font-weight:    700;
+  line-height:    1;
+  letter-spacing: -0.01em;
+  margin:         1.8em 0 .5em;
+}
+#article h2 { font-size: 2.6rem; }
+#article h3 { font-size: 2rem; }
+#article h4 { font-size: 1.6rem; }
+#article h5 { font-size: 1.3rem; }
+#article h6 { font-size: 1.1rem; }
+#article a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+#article a:hover { color: var(--accent); }
+#article blockquote { margin: 1.5em 0; padding-left: 1em; border-left: 4px solid var(--ink); font-style: italic; }
+#article hr { border: 0; border-top: 1px solid var(--hair); margin: 2em 0; }
+#article table { border-collapse: collapse; }
+#article th, #article td { border: 1px solid #4a4a4a; padding: .3em .6em; }
+
+/* ---------- code: dark theme, every token >= 6:1 on the block background ---------- */
+
+#article :not(pre) > code { font-family: var(--mono); font-size: .8em; background: #1f1f1f; color: var(--ink); padding: .1em .3em; }
+#article pre  { font-size: .85rem; line-height: 1.5; margin: 1.4em 0; }
+#article pre > code,
+#article pre > code.hljs {
+  font-family: var(--mono);
+  display:     block;
+  overflow-x:  auto;
+  padding:     1em 1.1em;
+  background:  #121212;
+  color:       #e8e4d8;
+  border:      1px solid #333;
+  border-left: 4px solid var(--ink);
+  scrollbar-color: #6a6a6a #121212;   /* mid-grey thumb on a dark track instead of the system's light one */
+  scrollbar-width: thin;
+}
+.hljs-comment, .hljs-quote                          { color: #9a9a9a; font-style: italic; }
+.hljs-keyword, .hljs-selector-tag, .hljs-doctag     { color: #e0a3f0; }
+.hljs-string, .hljs-addition                        { color: #9ad17a; }
+.hljs-number, .hljs-literal                         { color: #7fb8ff; }
+.hljs-title, .hljs-section, .hljs-function .hljs-title { color: #b9a6ff; }
+.hljs-built_in, .hljs-type, .hljs-class .hljs-title { color: #f0b45a; }
+.hljs-variable, .hljs-template-variable, .hljs-attr, .hljs-attribute, .hljs-property { color: #ff9a76; }
+.hljs-meta, .hljs-meta .hljs-keyword                { color: #e8a45a; }
+.hljs-tag, .hljs-name, .hljs-bullet                 { color: #7fd49a; }
+.hljs-regexp, .hljs-symbol, .hljs-deletion          { color: #ff8f8f; }
+.hljs-strong { font-weight: 700; }
+.hljs-emphasis { font-style: italic; }
+
+/* ---------- footer ---------- */
+
+#footer {
+  display:         flex;
+  justify-content: space-between;
+  gap:             16px;
+  flex-wrap:       wrap;
+  padding:         24px var(--pad) 36px;
+  background:      #f1ede2;
+  color:           #0b0b0b;
+  border-top:      1px solid #0b0b0b;
+  font-size:       13px;
+  font-weight:     500;
+}
+#footer h6 { margin: 0; font: inherit; letter-spacing: 0; text-transform: none; color: inherit; }
+#footer a { text-decoration: underline; text-underline-offset: 2px; }
+#footer a:hover { color: #b33a12; }
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 900px) {
+  .cards { grid-template-columns: repeat(2, 1fr); column-gap: 24px; }
+  a.hero { grid-template-columns: 1fr; }
+  a.hero .art { order: -1; min-height: 0; }
+  a.hero .glyph { font-size: 8rem; }
+}
+@media (max-width: 600px) {
+  :root { --pad: 14px; }
+  .cards { grid-template-columns: 1fr; }
+  .subbar a:not(.logo):not(.pill) { display: none; }
+  .topbar .cell { font-size: 11px; padding: 6px 8px; }
+  .sechead h2 { font-size: 2.6rem; }
+  #posthead .dek { font-size: 1.2rem; }
+  #article { font-size: 1.1rem; }
 }

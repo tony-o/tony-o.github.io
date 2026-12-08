@@ -1,6 +1,7 @@
 Business Processes as Maintainable Code
 business-processes-as-maintainable-code
 programming
+Structuring a web app as small, reusable business processes that keep storage, process and server separate, shown in Python and ported to other languages.
 
 This article is going to walk through structuring web applications (yes, even large ones) as maintainable, modular code paths that maintain a clear separation of storage, process, and server.  The article will be written in python and will be translated to some other languages at the end.
 

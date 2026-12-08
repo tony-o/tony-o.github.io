@@ -1,6 +1,7 @@
 Go's Missing Functional Suspects
 gos-missing-functional-suspects
 golang, programming
+Writing a Go code generator that produces foldl, foldr, map and filter for any type, since Go has no macros.
 
 When you first start learning functional programming you get all kinds of tools that challenge how you think about lists. You get things like `foldl`, `foldr`, `map`, and `filter`.  Those things are really hard to stop using because they're _very_ concise and clear in the way they function.  Let's make a golang generator that gives us those four functions for any type in go!
 

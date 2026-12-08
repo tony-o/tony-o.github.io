@@ -1,4 +1,6 @@
-          <tr onclick="window.location = '/{{link}}';">
-            <td class="tag">{{date}}</td>
-            <td class="title">{{title}}</td>
-          </tr>
+          <a class="card" href="/{{link}}" style="{{style}}">
+            <span class="art{{artclass}}">{{art}}</span>
+            <span class="row"><span class="headline">{{title}}</span><span class="arrow">&rarr;</span></span>
+            <span class="dek">{{dek}}</span>
+            <span class="by"><span>{{tag}}</span><span>{{date}}</span></span>
+          </a>

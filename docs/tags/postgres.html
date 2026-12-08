@@ -1,29 +1,49 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>dbks - postgres</title>
+    <title>postgres articles | Death By Keystroke</title>
    	<meta name="description" content="Articles about postgres" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type" />
     <meta content="utf-8" http-equiv="encoding" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Big+Shoulders+Display:wght@900&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" />
+    <link rel="canonical" href="https://deathbykeystroke.com/tags/postgres.html" />
+    <meta property="og:site_name" content="Death By Keystroke" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="postgres articles | Death By Keystroke" />
+    <meta property="og:description" content="Articles about postgres" />
+    <meta property="og:url" content="https://deathbykeystroke.com/tags/postgres.html" />
+    <meta property="og:image" content="https://deathbykeystroke.com/i/dbks.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="postgres articles | Death By Keystroke" />
+    <meta name="twitter:description" content="Articles about postgres" />
+    <meta name="twitter:image" content="https://deathbykeystroke.com/i/dbks.png" />
     <link rel="stylesheet" href="/s/style.css" />
   </head>
-  <body>
-    <div id="title">
-      <a href="/"><img alt="dbks logo" src="/i/dbks.png" /></a> <a href="/"><h1>deathbykeystroke</h1></a>
+  <body class="home tagpage">
+    <nav class="topbar"><a class="cell" href="/">Death By Keystroke</a><a class="cell" href="/topics/programming.html">Programming</a><a class="cell" href="/topics/raku.html">Raku</a><a class="cell" href="/topics/go.html">Go</a></nav>
+    <div class="subbar">
+      <a class="logo" href="/">DBKS</a>
+      <span class="section"></span>
+      <span class="spacer"></span>
+      <a href="https://github.com/tony-o">GitHub</a>
+      <a href="https://twitter.com/oynoto">Twitter</a>
+      <a class="pill" href="https://www.patreon.com/oynot">Patreon</a>
     </div>
-    <div id="articles">
-      <h1>postgres</h1>
-      <table>
-        <tbody>
-          
-          <tr onclick="window.location = '/articles/20211015-dirty-data-on-postgres---read-uncommitted.html';">
-            <td class="tag">2021-10-15</td>
-            <td class="title">Dirty Data on Postgres - Read Uncommitted</td>
-          </tr>
 
-        </tbody>
-      </table>
+    <div id="articles">
+      <h1 class="tagtitle">postgres</h1>
+      <div class="cards">
+          <a class="card" href="/articles/20211015-dirty-data-on-postgres---read-uncommitted.html" style="--h:96;--x:56%;--y:37%;--x2:36%;--y2:21%">
+            <span class="art img"><img src="/i/art/20211015-dirty-data-on-postgres---read-uncommitted.jpg" alt="" width="1216" height="832" loading="lazy" /></span>
+            <span class="row"><span class="headline">Dirty Data on Postgres - Read Uncommitted</span><span class="arrow">&rarr;</span></span>
+            <span class="dek">Using Postgres replicas in Docker to mimic MySQL's Read Uncommitted, so readers aren't stuck waiting behind a long-running update.</span>
+            <span class="by"><span>database</span><span>2021-10-15</span></span>
+          </a>
+
+      </div>
     </div>
     <div id="footer">
       <h6>// social twitter:<a href="https://twitter.com/oynoto">@oynoto</a>, patreon:<a href="https://www.patreon.com/oynot">@oynot</a>, github:<a href="https://github.com/tony-o">tony-o</a></h6>

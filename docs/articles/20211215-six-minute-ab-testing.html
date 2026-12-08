@@ -1,31 +1,57 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>dbks - Six Minute AB Testing</title>
-   	<meta name="description" content="Six Minute AB Testing" />
+    <title>Six Minute AB Testing | Death By Keystroke</title>
+   	<meta name="description" content="Roll your own A/B testing: use hashing to put users in buckets so they always see the same variant, then check how evenly the buckets fill." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type" />
     <meta content="utf-8" http-equiv="encoding" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.2.0/styles/base16/danqing.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Big+Shoulders+Display:wght@900&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" />
+    <link rel="canonical" href="https://deathbykeystroke.com/articles/20211215-six-minute-ab-testing.html" />
+    <meta property="og:site_name" content="Death By Keystroke" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Six Minute AB Testing | Death By Keystroke" />
+    <meta property="og:description" content="Roll your own A/B testing: use hashing to put users in buckets so they always see the same variant, then check how evenly the buckets fill." />
+    <meta property="og:url" content="https://deathbykeystroke.com/articles/20211215-six-minute-ab-testing.html" />
+    <meta property="og:image" content="https://deathbykeystroke.com/i/art/20211215-six-minute-ab-testing.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Six Minute AB Testing | Death By Keystroke" />
+    <meta name="twitter:description" content="Roll your own A/B testing: use hashing to put users in buckets so they always see the same variant, then check how evenly the buckets fill." />
+    <meta name="twitter:image" content="https://deathbykeystroke.com/i/art/20211215-six-minute-ab-testing.jpg" />
+    <link rel="preload" as="image" href="/i/art/20211215-six-minute-ab-testing.jpg" fetchpriority="high" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"tony-o"},"datePublished":"2021-12-15","headline":"Six Minute AB Testing","image":"https://deathbykeystroke.com/i/art/20211215-six-minute-ab-testing.jpg","mainEntityOfPage":"https://deathbykeystroke.com/articles/20211215-six-minute-ab-testing.html","url":"https://deathbykeystroke.com/articles/20211215-six-minute-ab-testing.html"}</script>
     <link rel="stylesheet" href="/s/style.css" />
   </head>
-  <body>
-    <div id="title">
-      <a href="/"><img alt="dbks logo" src="/i/dbks.png" /></a> <a href="/"><h1>deathbykeystroke</h1></a>
+  <body class="post" style="--h:196;--x:16%;--y:19%;--x2:22%;--y2:65%;--art:url('/i/art/20211215-six-minute-ab-testing.jpg')">
+    <nav class="topbar"><a class="cell" href="/">Death By Keystroke</a><a class="cell" href="/topics/programming.html">Programming</a><a class="cell" href="/topics/raku.html">Raku</a><a class="cell on" href="/topics/go.html">Go</a></nav>
+    <div class="subbar">
+      <a class="logo" href="/">DBKS</a>
+      <span class="section">Go</span>
+      <span class="spacer"></span>
+      <a href="https://github.com/tony-o">GitHub</a>
+      <a href="https://twitter.com/oynoto">Twitter</a>
+      <a class="pill" href="https://www.patreon.com/oynot">Patreon</a>
     </div>
-    <div id="article">
-      <h1>Six Minute AB Testing</h1>
-      <h6>// date:  2021-12-15</h6>
-      <h6>// filed: <a href="/tags/programming.html">programming</a>, <a href="/tags/golang.html">golang</a></h6>
-      <h6>// <a href="https://deathbykeystroke.com/articles/20211215-six-minute-ab-testing.html">perma</a></h6>
-      <br/>
 
-      <p>So, you want to roll features out slowly or maybe you just want to
+    <header id="posthead" class=" img">
+      <h1>Six Minute AB Testing</h1>
+      <p class="dek">Roll your own A/B testing: use hashing to put users in buckets so they always see the same variant, then check how evenly the buckets fill.</p>
+      <div class="byline">
+        <h6>// date:  <time datetime="2021-12-15">2021-12-15</time></h6>
+        <h6>// filed: <a href="/tags/programming.html">programming</a>, <a href="/tags/golang.html">golang</a></h6>
+        <h6>// <a href="https://deathbykeystroke.com/articles/20211215-six-minute-ab-testing.html">perma</a></h6>
+      </div>
+    </header>
+    <div id="banner" class=" img"></div>
+    <div id="article">
+<p>So, you want to roll features out slowly or maybe you just want to
 dip your toes in the water to try out that shiny new button. Great! AB
 testing has multitudes of methodologies, articles, and optometrists
 working on the problem. Let's roll our own and then explore the edge
 cases, problems, and considerations involved with AB testing.</p>
-<h2 id="ab-testing">AB Testing</h2>
+<h3 id="ab-testing">AB Testing</h3>
 <p>There's all kinds of ways to do AB testing, some using DB functions,
 others using hashing methods, and some are as simple as just
 <code>mod</code>ing an id. Each have their benefits and draw backs but
@@ -136,7 +162,7 @@ the test and returns this.</p>
 order of the buckets distribution. Don't believe it? Agreed, sounds a
 little too mathy to let that sleeping dog lie.</p>
 <p>Let's test it, in <code>main.go</code> add:</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode go"><code class="sourceCode go"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> ACCEPTABLE_THRESHOLD <span class="op">=</span> <span class="op">.</span><span class="dv">01</span> <span class="co">// 1%</span></span>
+<div class="sourceCode" id="cb5"><pre class="sourceCode go"><code class="sourceCode go"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> ACCEPTABLE_THRESHOLD <span class="op">=</span> <span class="fl">.01</span> <span class="co">// 1%</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> POOL_SIZE            <span class="op">=</span> <span class="dv">100000</span></span></code></pre></div>
 <p>and in <code>main.go:main()</code> add:</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode go"><code class="sourceCode go"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">func</span> <span class="op">(</span>t Test<span class="op">)</span> SampleSize<span class="op">(</span>bucket <span class="dt">string</span><span class="op">,</span> pool <span class="dt">uint64</span><span class="op">)</span> <span class="op">(</span><span class="dt">float64</span><span class="op">,</span> <span class="dt">error</span><span class="op">)</span> <span class="op">{</span></span>
@@ -241,7 +267,7 @@ class="sourceCode go"><code class="sourceCode go"><span id="cb11-1"><a href="#cb
 <span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>Testing our assumptions again we'd expect nothing to have changed and
 nothing does. All clear.</p>
-<h2 id="updating-tests">Updating Tests</h2>
+<h3 id="updating-tests">Updating Tests</h3>
 <p>If you want to be able to update tests then storing bucketed user's
 bucket is probably fine enough. If you're pure of heart and declare
 tests with different buckets or distributions to be similar but not the
@@ -353,8 +379,8 @@ weighted</li>
 <li>𐄂 Tests can be updated and buckets may disappear, handle
 gracefully</li>
 </ol>
-<h2 id="how-to-handle-failing-buckets">How to Handle Failing
-Buckets</h2>
+<h3 id="how-to-handle-failing-buckets">How to Handle Failing
+Buckets</h3>
 <p>Your users don't want green text on the yellow background,
 apparently. Let's see what happens when we update that test to remove
 bucket <code>a</code>.</p>
@@ -416,7 +442,7 @@ constraint that users should have the same experience each time. The
 math for bucket <code>b</code> is
 <code>0.25 (original b) + (.25 (original a) * .95 (b's current distribution))</code></p>
 <p>This gives us goal five, great work everyone!</p>
-<h2 id="bonus-testing">Bonus: Testing</h2>
+<h3 id="bonus-testing">Bonus: Testing</h3>
 <p>Note that about half way through this exercise we had to modify our
 hashing function. FNV wasn't performing poorly but it wasn't meeting our
 distribution constraint. One of the more fun aspects of being a
@@ -538,7 +564,7 @@ class="sourceCode go"><code class="sourceCode go"><span id="cb20-1"><a href="#cb
 <span id="cb20-107"><a href="#cb20-107" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> _<span class="op">,</span> h <span class="op">:=</span> <span class="kw">range</span> order <span class="op">{</span></span>
 <span id="cb20-108"><a href="#cb20-108" aria-hidden="true" tabindex="-1"></a>                fmt<span class="op">.</span>Printf<span class="op">(</span><span class="st">&quot;    %-16s: &quot;</span><span class="op">,</span> h<span class="op">)</span></span>
 <span id="cb20-109"><a href="#cb20-109" aria-hidden="true" tabindex="-1"></a>                <span class="cf">for</span> _<span class="op">,</span> tx <span class="op">:=</span> <span class="kw">range</span> dist<span class="op">[</span>h<span class="op">]</span> <span class="op">{</span></span>
-<span id="cb20-110"><a href="#cb20-110" aria-hidden="true" tabindex="-1"></a>                    fmt<span class="op">.</span>Printf<span class="op">(</span><span class="st">&quot;%02.2f%% &quot;</span><span class="op">,</span> <span class="dt">float64</span><span class="op">(</span>tx<span class="op">)*</span><span class="dv">100</span><span class="fl">.0</span><span class="op">/</span><span class="dt">float64</span><span class="op">(</span>sample<span class="op">))</span></span>
+<span id="cb20-110"><a href="#cb20-110" aria-hidden="true" tabindex="-1"></a>                    fmt<span class="op">.</span>Printf<span class="op">(</span><span class="st">&quot;%02.2f%% &quot;</span><span class="op">,</span> <span class="dt">float64</span><span class="op">(</span>tx<span class="op">)*</span><span class="fl">100.0</span><span class="op">/</span><span class="dt">float64</span><span class="op">(</span>sample<span class="op">))</span></span>
 <span id="cb20-111"><a href="#cb20-111" aria-hidden="true" tabindex="-1"></a>                <span class="op">}</span></span>
 <span id="cb20-112"><a href="#cb20-112" aria-hidden="true" tabindex="-1"></a>                fmt<span class="op">.</span>Printf<span class="op">(</span><span class="st">&quot;</span><span class="ch">\n</span><span class="st">&quot;</span><span class="op">)</span></span>
 <span id="cb20-113"><a href="#cb20-113" aria-hidden="true" tabindex="-1"></a>            <span class="op">}</span></span>
@@ -550,7 +576,6 @@ characteristics given different sample and bucket sizes for each hashing
 method listed. A fun thing to do before you head out to return your
 library books is to implement your own bucketing method, try to get a
 better distribution with low sample sizes!</p>
-
 
     </div>
     <div id="footer">

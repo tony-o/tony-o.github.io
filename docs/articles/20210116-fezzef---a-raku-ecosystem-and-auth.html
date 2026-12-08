@@ -1,29 +1,55 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>dbks - fez|zef - a raku ecosystem and auth</title>
-   	<meta name="description" content="fez|zef - a raku ecosystem and auth" />
+    <title>fez|zef - a raku ecosystem and auth | Death By Keystroke</title>
+   	<meta name="description" content="Introducing fez and the zef ecosystem for Raku: why a new module ecosystem, how it runs on S3, Lambda and CloudFront, and how to start uploading." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type" />
     <meta content="utf-8" http-equiv="encoding" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.2.0/styles/base16/danqing.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Big+Shoulders+Display:wght@900&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" />
+    <link rel="canonical" href="https://deathbykeystroke.com/articles/20210116-fezzef---a-raku-ecosystem-and-auth.html" />
+    <meta property="og:site_name" content="Death By Keystroke" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="fez|zef - a raku ecosystem and auth | Death By Keystroke" />
+    <meta property="og:description" content="Introducing fez and the zef ecosystem for Raku: why a new module ecosystem, how it runs on S3, Lambda and CloudFront, and how to start uploading." />
+    <meta property="og:url" content="https://deathbykeystroke.com/articles/20210116-fezzef---a-raku-ecosystem-and-auth.html" />
+    <meta property="og:image" content="https://deathbykeystroke.com/i/art/20210116-fezzef---a-raku-ecosystem-and-auth.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="fez|zef - a raku ecosystem and auth | Death By Keystroke" />
+    <meta name="twitter:description" content="Introducing fez and the zef ecosystem for Raku: why a new module ecosystem, how it runs on S3, Lambda and CloudFront, and how to start uploading." />
+    <meta name="twitter:image" content="https://deathbykeystroke.com/i/art/20210116-fezzef---a-raku-ecosystem-and-auth.jpg" />
+    <link rel="preload" as="image" href="/i/art/20210116-fezzef---a-raku-ecosystem-and-auth.jpg" fetchpriority="high" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"tony-o"},"datePublished":"2021-01-16","headline":"fez|zef - a raku ecosystem and auth","image":"https://deathbykeystroke.com/i/art/20210116-fezzef---a-raku-ecosystem-and-auth.jpg","mainEntityOfPage":"https://deathbykeystroke.com/articles/20210116-fezzef---a-raku-ecosystem-and-auth.html","url":"https://deathbykeystroke.com/articles/20210116-fezzef---a-raku-ecosystem-and-auth.html"}</script>
     <link rel="stylesheet" href="/s/style.css" />
   </head>
-  <body>
-    <div id="title">
-      <a href="/"><img alt="dbks logo" src="/i/dbks.png" /></a> <a href="/"><h1>deathbykeystroke</h1></a>
+  <body class="post" style="--h:157;--x:17%;--y:59%;--x2:22%;--y2:38%;--art:url('/i/art/20210116-fezzef---a-raku-ecosystem-and-auth.jpg')">
+    <nav class="topbar"><a class="cell" href="/">Death By Keystroke</a><a class="cell" href="/topics/programming.html">Programming</a><a class="cell on" href="/topics/raku.html">Raku</a><a class="cell" href="/topics/go.html">Go</a></nav>
+    <div class="subbar">
+      <a class="logo" href="/">DBKS</a>
+      <span class="section">Raku</span>
+      <span class="spacer"></span>
+      <a href="https://github.com/tony-o">GitHub</a>
+      <a href="https://twitter.com/oynoto">Twitter</a>
+      <a class="pill" href="https://www.patreon.com/oynot">Patreon</a>
     </div>
-    <div id="article">
-      <h1>fez|zef - a raku ecosystem and auth</h1>
-      <h6>// date:  2021-01-16</h6>
-      <h6>// filed: <a href="/tags/programming.html">programming</a>, <a href="/tags/rakudo.html">rakudo</a></h6>
-      <h6>// <a href="https://deathbykeystroke.com/articles/20210116-fezzef---a-raku-ecosystem-and-auth.html">perma</a></h6>
-      <br/>
 
-      <p>fez is a utility for interacting with the zef ecosystem. you can
+    <header id="posthead" class=" img">
+      <h1>fez|zef - a raku ecosystem and auth</h1>
+      <p class="dek">Introducing fez and the zef ecosystem for Raku: why a new module ecosystem, how it runs on S3, Lambda and CloudFront, and how to start uploading.</p>
+      <div class="byline">
+        <h6>// date:  <time datetime="2021-01-16">2021-01-16</time></h6>
+        <h6>// filed: <a href="/tags/programming.html">programming</a>, <a href="/tags/rakudo.html">rakudo</a></h6>
+        <h6>// <a href="https://deathbykeystroke.com/articles/20210116-fezzef---a-raku-ecosystem-and-auth.html">perma</a></h6>
+      </div>
+    </header>
+    <div id="banner" class=" img"></div>
+    <div id="article">
+<p>fez is a utility for interacting with the zef ecosystem. you can
 think of it as the opposite of zef. zef downloads distributions and
 installs them and fez uploads making them available to zef.</p>
-<h2 id="how-does-this-work">how does this work?</h2>
+<h3 id="how-does-this-work">how does this work?</h3>
 <p>here exists a myriad of ways in which to make an ecosystem for raku.
 two current implementations include the current p6c (which is a text
 file of git repos) and, the other, cpan which works much in the same way
@@ -60,8 +86,8 @@ forcing consumers to specify version.</p>
 uploaded module has a bad meta file then it's rejected by the fez
 indexer. no more finding modules available that won't install because
 the meta data is bad.</p>
-<h2 id="cool-what-do-i-need-to-get-started">cool, what do i need to get
-started?</h2>
+<h3 id="cool-what-do-i-need-to-get-started">cool, what do i need to get
+started?</h3>
 <p>all you need is zef: check it out!</p>
 <pre><code>zef install fez
 ...
@@ -78,10 +104,10 @@ fez register
 <p>now you're off and running. once you have your module sitting pretty
 and ready for edgar to download it's only the simple command of:</p>
 <pre><code>my_module_dir$ fez upload</code></pre>
-<h2 id="what-version-of-zef-do-i-need">what version of zef do i
-need?</h2>
+<h3 id="what-version-of-zef-do-i-need">what version of zef do i
+need?</h3>
 <p>zef &gt; 0.10.0 should work with zef's ecosystem.</p>
-<h2 id="why-now">why now?</h2>
+<h3 id="why-now">why now?</h3>
 <p>ugexe and i spent a ton of time deliberating how this ecosystem
 should work back in 2013 when we started the zef project. if you're a
 sleuth you can dig through zef's commits, an ecosystem was up and alpha
@@ -93,13 +119,12 @@ possibilities to make pursuing the ecosystem sane. if an ecosystem had
 been designed then it certainly wouldn't have lived up to the
 expectations and it would've either painted us into a corner regarding
 how dists work or choked on its own obsolescence and cruft.</p>
-<h2 id="i-want-to-contribute-but-dont-know-how">i want to contribute but
-don't know how</h2>
+<h3 id="i-want-to-contribute-but-dont-know-how">i want to contribute but
+don't know how</h3>
 <p>if you want to support the effort, PRs and feature ideas are always
 welcome. you can find me as tony-o in #raku on freenode or, if
 supporting the cost of running the ecosystem is more your speed then you
 can donate here.</p>
-
 
     </div>
     <div id="footer">

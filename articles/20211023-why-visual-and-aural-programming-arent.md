@@ -1,6 +1,7 @@
 Why Visual and Speech Programming Aren't More Prevalent
 why-visual-and-speech-programming-arent-more-prevalent
 programming
+Why visual and speech programming probably won't replace typed code, from information density to the limits of diagrams and GUIs.
 
 Since the beginning of time when humans demanded computers make leisure more leisurely, they started trying different techniques to make visual programming become _a thing_.
 It's not prevalent and it likely won't be. My feeling is that speech programming likely has the same problems.

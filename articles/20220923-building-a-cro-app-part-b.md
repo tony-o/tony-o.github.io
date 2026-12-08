@@ -1,6 +1,7 @@
 Building a Cro App - Part B
 building-a-cro-app-part-b
 rakudo, programming, systems
+Building a Cro app, part two: deploying with a systemd service, Apache as a reverse proxy, and a free SSL certificate from Let's Encrypt.
 
 We have our Cro app built, authenticating, and doing all kinds of fun stuff.  Let's take a look at deploying this bad wamma jamma!
 

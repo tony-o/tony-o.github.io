@@ -1,26 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>dbks - Oslo PTS 2018; Chains, tools, and reindeer</title>
-   	<meta name="description" content="Oslo PTS 2018; Chains, tools, and reindeer" />
+    <title>Oslo PTS 2018; Chains, tools, and reindeer | Death By Keystroke</title>
+   	<meta name="description" content="Notes from the 2018 Perl Toolchain Summit in Oslo: Warthog's native-dependency detection landing in zef, build tooling and dependency graphs." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type" />
     <meta content="utf-8" http-equiv="encoding" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.2.0/styles/base16/danqing.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Big+Shoulders+Display:wght@900&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" />
+    <link rel="canonical" href="https://deathbykeystroke.com/articles/20180502-oslo-pts-2018-chains-tools-and-reindeer.html" />
+    <meta property="og:site_name" content="Death By Keystroke" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Oslo PTS 2018; Chains, tools, and reindeer | Death By Keystroke" />
+    <meta property="og:description" content="Notes from the 2018 Perl Toolchain Summit in Oslo: Warthog's native-dependency detection landing in zef, build tooling and dependency graphs." />
+    <meta property="og:url" content="https://deathbykeystroke.com/articles/20180502-oslo-pts-2018-chains-tools-and-reindeer.html" />
+    <meta property="og:image" content="https://deathbykeystroke.com/i/art/20180502-oslo-pts-2018-chains-tools-and-reindeer.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Oslo PTS 2018; Chains, tools, and reindeer | Death By Keystroke" />
+    <meta name="twitter:description" content="Notes from the 2018 Perl Toolchain Summit in Oslo: Warthog's native-dependency detection landing in zef, build tooling and dependency graphs." />
+    <meta name="twitter:image" content="https://deathbykeystroke.com/i/art/20180502-oslo-pts-2018-chains-tools-and-reindeer.jpg" />
+    <link rel="preload" as="image" href="/i/art/20180502-oslo-pts-2018-chains-tools-and-reindeer.jpg" fetchpriority="high" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"tony-o"},"datePublished":"2018-05-02","headline":"Oslo PTS 2018; Chains, tools, and reindeer","image":"https://deathbykeystroke.com/i/art/20180502-oslo-pts-2018-chains-tools-and-reindeer.jpg","mainEntityOfPage":"https://deathbykeystroke.com/articles/20180502-oslo-pts-2018-chains-tools-and-reindeer.html","url":"https://deathbykeystroke.com/articles/20180502-oslo-pts-2018-chains-tools-and-reindeer.html"}</script>
     <link rel="stylesheet" href="/s/style.css" />
   </head>
-  <body>
-    <div id="title">
-      <a href="/"><img alt="dbks logo" src="/i/dbks.png" /></a> <a href="/"><h1>deathbykeystroke</h1></a>
+  <body class="post" style="--h:26;--x:46%;--y:58%;--x2:32%;--y2:60%;--art:url('/i/art/20180502-oslo-pts-2018-chains-tools-and-reindeer.jpg')">
+    <nav class="topbar"><a class="cell" href="/">Death By Keystroke</a><a class="cell" href="/topics/programming.html">Programming</a><a class="cell on" href="/topics/raku.html">Raku</a><a class="cell" href="/topics/go.html">Go</a></nav>
+    <div class="subbar">
+      <a class="logo" href="/">DBKS</a>
+      <span class="section">Raku</span>
+      <span class="spacer"></span>
+      <a href="https://github.com/tony-o">GitHub</a>
+      <a href="https://twitter.com/oynoto">Twitter</a>
+      <a class="pill" href="https://www.patreon.com/oynot">Patreon</a>
     </div>
-    <div id="article">
-      <h1>Oslo PTS 2018; Chains, tools, and reindeer</h1>
-      <h6>// date:  2018-05-02</h6>
-      <h6>// filed: <a href="/tags/programming.html">programming</a>, <a href="/tags/rakudo.html">rakudo</a></h6>
-      <h6>// <a href="https://deathbykeystroke.com/articles/20180502-oslo-pts-2018-chains-tools-and-reindeer.html">perma</a></h6>
-      <br/>
 
-      <p>This year at PTS we picked up where we left off last year, talking
+    <header id="posthead" class=" img">
+      <h1>Oslo PTS 2018; Chains, tools, and reindeer</h1>
+      <p class="dek">Notes from the 2018 Perl Toolchain Summit in Oslo: Warthog's native-dependency detection landing in zef, build tooling and dependency graphs.</p>
+      <div class="byline">
+        <h6>// date:  <time datetime="2018-05-02">2018-05-02</time></h6>
+        <h6>// filed: <a href="/tags/programming.html">programming</a>, <a href="/tags/rakudo.html">rakudo</a></h6>
+        <h6>// <a href="https://deathbykeystroke.com/articles/20180502-oslo-pts-2018-chains-tools-and-reindeer.html">perma</a></h6>
+      </div>
+    </header>
+    <div id="banner" class=" img"></div>
+    <div id="article">
+<p>This year at PTS we picked up where we left off last year, talking
 about the build system, dependency chains, and walking to the next food
 spot. Last year we had developed perl6 Warthog. Warthog is a hash
 "collapser" that works on OS [distro|kernel] and environment variables.
@@ -56,7 +82,6 @@ out for Cro:</p>
 <p>I'm keeping this short because I'm relatively sick but there will be
 more in the next couple of weeks discussing Warthog, the dependency
 graphing, and possibly <code>zefpan</code> as we hash things out.</p>
-
 
     </div>
     <div id="footer">

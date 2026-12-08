@@ -1,26 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>dbks - Hello Web! with Purée Perl 6</title>
-   	<meta name="description" content="Hello Web! with Purée Perl 6" />
+    <title>Hello Web! with Purée Perl 6 | Death By Keystroke</title>
+   	<meta name="description" content="A walkthrough of building a website in Perl 6 with Hiker, a small web framework: the model, controller, path and template, start to finish." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type" />
     <meta content="utf-8" http-equiv="encoding" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.2.0/styles/base16/danqing.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Big+Shoulders+Display:wght@900&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" />
+    <link rel="canonical" href="https://deathbykeystroke.com/articles/20170109-hello-web-with-pure-perl-6.html" />
+    <meta property="og:site_name" content="Death By Keystroke" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Hello Web! with Purée Perl 6 | Death By Keystroke" />
+    <meta property="og:description" content="A walkthrough of building a website in Perl 6 with Hiker, a small web framework: the model, controller, path and template, start to finish." />
+    <meta property="og:url" content="https://deathbykeystroke.com/articles/20170109-hello-web-with-pure-perl-6.html" />
+    <meta property="og:image" content="https://deathbykeystroke.com/i/art/20170109-hello-web-with-pure-perl-6.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Hello Web! with Purée Perl 6 | Death By Keystroke" />
+    <meta name="twitter:description" content="A walkthrough of building a website in Perl 6 with Hiker, a small web framework: the model, controller, path and template, start to finish." />
+    <meta name="twitter:image" content="https://deathbykeystroke.com/i/art/20170109-hello-web-with-pure-perl-6.jpg" />
+    <link rel="preload" as="image" href="/i/art/20170109-hello-web-with-pure-perl-6.jpg" fetchpriority="high" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"tony-o"},"datePublished":"2017-01-09","headline":"Hello Web! with Purée Perl 6","image":"https://deathbykeystroke.com/i/art/20170109-hello-web-with-pure-perl-6.jpg","mainEntityOfPage":"https://deathbykeystroke.com/articles/20170109-hello-web-with-pure-perl-6.html","url":"https://deathbykeystroke.com/articles/20170109-hello-web-with-pure-perl-6.html"}</script>
     <link rel="stylesheet" href="/s/style.css" />
   </head>
-  <body>
-    <div id="title">
-      <a href="/"><img alt="dbks logo" src="/i/dbks.png" /></a> <a href="/"><h1>deathbykeystroke</h1></a>
+  <body class="post" style="--h:105;--x:75%;--y:23%;--x2:48%;--y2:39%;--art:url('/i/art/20170109-hello-web-with-pure-perl-6.jpg')">
+    <nav class="topbar"><a class="cell" href="/">Death By Keystroke</a><a class="cell" href="/topics/programming.html">Programming</a><a class="cell on" href="/topics/raku.html">Raku</a><a class="cell" href="/topics/go.html">Go</a></nav>
+    <div class="subbar">
+      <a class="logo" href="/">DBKS</a>
+      <span class="section">Raku</span>
+      <span class="spacer"></span>
+      <a href="https://github.com/tony-o">GitHub</a>
+      <a href="https://twitter.com/oynoto">Twitter</a>
+      <a class="pill" href="https://www.patreon.com/oynot">Patreon</a>
     </div>
-    <div id="article">
-      <h1>Hello Web! with Purée Perl 6</h1>
-      <h6>// date:  2017-01-09</h6>
-      <h6>// filed: <a href="/tags/programming.html">programming</a>, <a href="/tags/rakudo.html">rakudo</a></h6>
-      <h6>// <a href="https://deathbykeystroke.com/articles/20170109-hello-web-with-pure-perl-6.html">perma</a></h6>
-      <br/>
 
-      <h2 id="lets-build-a-website.">Let's build a website.</h2>
+    <header id="posthead" class=" img">
+      <h1>Hello Web! with Purée Perl 6</h1>
+      <p class="dek">A walkthrough of building a website in Perl 6 with Hiker, a small web framework: the model, controller, path and template, start to finish.</p>
+      <div class="byline">
+        <h6>// date:  <time datetime="2017-01-09">2017-01-09</time></h6>
+        <h6>// filed: <a href="/tags/programming.html">programming</a>, <a href="/tags/rakudo.html">rakudo</a></h6>
+        <h6>// <a href="https://deathbykeystroke.com/articles/20170109-hello-web-with-pure-perl-6.html">perma</a></h6>
+      </div>
+    </header>
+    <div id="banner" class=" img"></div>
+    <div id="article">
+<h3 id="lets-build-a-website.">Let's build a website.</h3>
 <p>Websites are easy to build. There are dozens of frameworks out there
 to use, perl has Mojo and Catalyst as its major frameworks and other
 languages also have quite a few decent options. Some of them come with
@@ -29,16 +55,16 @@ spend your first few hours learning how to actually set up the framework
 and reading about how to share your DB connection between all of your
 controllers and blah, blah, blah. Let's look at one of P6's web
 frameworks.</p>
-<h2 id="enter-hiker">Enter <code>Hiker</code></h2>
+<h3 id="enter-hiker">Enter <code>Hiker</code></h3>
 <p>Hiker doesn't introduce a lot of (if any) new ideas. It does use
 paradigms you're probably used to and it aims to make the initialization
 of creating your website very straight forward and easy, that way you
 can get straight to work sharing your content with the English.</p>
-<h3 id="the-framework">The Framework</h3>
+<h4 id="the-framework">The Framework</h4>
 <p>Hiker is intended to make things fast and easy from the development
 side. Here's how it works. If you're not into the bleep blop and just
 want to get started, skip to the Boilerplate heading.</p>
-<h4 id="application-initialization">Application Initialization</h4>
+<h5 id="application-initialization">Application Initialization</h5>
 <ol>
 <li>Hiker reads from the subdirectories we'll look at later. The
 controllers and models are classes.</li>
@@ -55,7 +81,7 @@ Hiker refuses to bind</li>
 <li>Finally, <code>HTTP::Server::Router</code> is alerted to all of the
 <code>path</code>s that Hiker was able to find and verify</li>
 </ol>
-<h4 id="the-request">The Request</h4>
+<h5 id="the-request">The Request</h5>
 <ol>
 <li>If the path is found, then the associated class'
 <code>.model.bind</code> is called.</li>
@@ -74,7 +100,7 @@ then <code>.render</code> is called automagically for you</li>
 <li>If the response isn't rendered and the Promise's result is False,
 then the next matching route is called</li>
 </ol>
-<h3 id="boilerplate">Boilerplate</h3>
+<h4 id="boilerplate">Boilerplate</h4>
 <p>Ensure you have <code>Hiker</code> installed:</p>
 <div class="sourceCode" id="cb1"><pre
 class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> zef install Hiker</span>
@@ -95,12 +121,12 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="
 directories - controllers, models, templates - for us so we can start
 out organized. In those directories you will find a few files, let's
 take a look.</p>
-<h3 id="the-model">The Model</h3>
+<h4 id="the-model">The Model</h4>
 <div class="sourceCode" id="cb3"><pre
 class="sourceCode perl"><code class="sourceCode perl"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">use</span> <span class="fu">Hiker::Model</span>;</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>class <span class="fu">MyApp::Model1</span> does <span class="fu">Hiker::Model</span> {</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>class <span class="fu">MyApp::Model1</span> <span class="fu">does</span> <span class="fu">Hiker</span>::<span class="fu">Model</span> {</span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  method <span class="fu">bind</span>(<span class="dt">$req</span>, <span class="dt">$res</span>) {</span>
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">$res</span>.data&lt;who&gt; = <span class="ot">&#39;</span><span class="ss">web!</span><span class="ot">&#39;</span>;</span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  }</span>
@@ -112,17 +138,17 @@ this Model just adds to the <code>$res.data</code> hash the key value
 pair of <code>who =&gt; 'web!'</code>. This data will be available in
 the Controller as well as available in the template files (if the
 controller decides to use that).</p>
-<h3 id="the-controller">The Controller</h3>
+<h4 id="the-controller">The Controller</h4>
 <div class="sourceCode" id="cb4"><pre
 class="sourceCode perl"><code class="sourceCode perl"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">use</span> <span class="fu">Hiker::Route</span>;</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>class <span class="fu">MyApp::Route1</span> does <span class="fu">Hiker::Route</span> {</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>class <span class="fu">MyApp::Route1</span> <span class="fu">does</span> <span class="fu">Hiker</span>::<span class="fu">Route</span> {</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  has <span class="wa">$.</span><span class="dt">path</span>     = <span class="ot">&#39;</span><span class="ss">/</span><span class="ot">&#39;</span>;</span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  has <span class="wa">$.</span><span class="dt">template</span> = <span class="ot">&#39;</span><span class="ss">Route1.mustache</span><span class="ot">&#39;</span>;</span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  has <span class="wa">$.</span><span class="dt">model</span>    = <span class="ot">&#39;</span><span class="ss">MyApp::Model1</span><span class="ot">&#39;</span>;</span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  method handler(<span class="dt">$req</span>, <span class="dt">$res</span>) {</span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">$res</span>.headers&lt;Content<span class="ot">-T</span>ype&gt; = <span class="ot">&#39;</span><span class="ss">text/plain</span><span class="ot">&#39;</span>;</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">$res</span>.headers&lt;Content-Type&gt; = <span class="ot">&#39;</span><span class="ss">text/plain</span><span class="ot">&#39;</span>;</span>
 <span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  }</span>
 <span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
 <p>As you can see above, the <code>Hiker::Route</code> has a lot of
@@ -144,20 +170,20 @@ dark magic. In the controller above we return a <code>True</code>thy
 value and it auto renders.</p>
 <p>By specifying the Model in the Route, you're able to re-use the same
 Model class across multiple routes.</p>
-<h4 id="the-path">The Path</h4>
+<h5 id="the-path">The Path</h5>
 <p>Quick notes about <code>.path</code>. You can pass a
 (<code>'/staticpath'</code>), maybe a path with a placeholder
 (<code>'/api/:placeholder'</code>), or if you're path is a little more
 complicated then you can pass in a regex (<code>/ .* /</code>). Check
 out the documentation for <code>HTTP::Server::Router</code> (<a
 href="https://github.com/tony-o/perl6-http-server-router">repo</a>).</p>
-<h3 id="the-template">The Template</h3>
+<h4 id="the-template">The Template</h4>
 <p>The template is specified by the controller's <code>.template</code>
 attribute and Hiker checks for that file in the <code>./templates</code>
 folder. The default template engine is <code>Template::Mustache</code>
 (<a href="https://github.com/softmoth/p6-Template-Mustache">repo</a>).
 See that module's documentation for more info.</p>
-<h3 id="running-the-app">Running the App</h3>
+<h4 id="running-the-app">Running the App</h4>
 <p>Really pretty straight forward from the boilerplate:</p>
 <div class="sourceCode" id="cb5"><pre
 class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">somedir$</span> perl6 app.pl6</span></code></pre></div>
@@ -165,7 +191,7 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="
 favorite Internet Explorer and find a nice 'Hello web!' message waiting
 to greet you. If you visit any other URI you'll receive the default 'no
 route found' message from <code>HTTP::Server::Router</code>.</p>
-<h3 id="the-rest">The Rest</h3>
+<h4 id="the-rest">The Rest</h4>
 <p>The module is relatively young. With feedback from the community,
 practical applications, and some extra feature expansion, Hiker could be
 pretty great and it's a good start to taking the tediousness out of
@@ -173,7 +199,6 @@ building a website in P6. I'm open to feedback and I'd love to hear/see
 where you think Hiker can be improved, what it's missing to be
 productive, and possibly anything else [constructive or otherwise] you'd
 like to see in a practical, rapid development P6 web server.</p>
-
 
     </div>
     <div id="footer">

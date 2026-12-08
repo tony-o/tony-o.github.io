@@ -1,6 +1,7 @@
 HTTP::Server::Async: Writing an HTTP Request Parser
 httpserverasync-writing-an-http-request-parser
 programming, rakudo
+Part two of the HTTP::Server::Async rewrite: writing the HTTP request parser and wiring it to an asynchronous handler in Perl 6.
 
 This is part 2 of a 2 part series.  You may want to check out the [first part](http://deathbyperl6.com/refactoring-httpserverasync/) if you haven't already.
 

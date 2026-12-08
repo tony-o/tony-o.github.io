@@ -1,6 +1,7 @@
 Thoughts on Coding Interviews in the Era of GPT
 thoughts-on-coding-interviews-in-the-era-of-gpt
 programming,ai
+How to run coding interviews now that GPT exists: let candidates use it openly, or design questions around what it gets wrong.
 
 GPT seems to have ruined a lot of coding interviews, or at least provides the threat of it.  A typical coding interview go through the process of:
 

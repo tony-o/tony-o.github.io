@@ -20,6 +20,8 @@ ${title}
 ${slug}
 ${tags}
 
+
 EOF
 
 echo "Created file: ${fpath}"
+echo "  line 3: comma separated tags   line 4: one-sentence description (used for search + share previews)   then a blank line and the article"

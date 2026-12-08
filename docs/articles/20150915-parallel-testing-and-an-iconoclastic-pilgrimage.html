@@ -1,27 +1,53 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>dbks - Parallel Testing and an Iconoclastic Pilgrimage</title>
-   	<meta name="description" content="Parallel Testing and an Iconoclastic Pilgrimage" />
+    <title>Parallel Testing and an Iconoclastic Pilgrimage | Death By Keystroke</title>
+   	<meta name="description" content="Green is a Perl 6 test runner that replaces prove with parallel testing, even for groups of tests inside one file, and prints clean, readable failures." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type" />
     <meta content="utf-8" http-equiv="encoding" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.2.0/styles/base16/danqing.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Big+Shoulders+Display:wght@900&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" />
+    <link rel="canonical" href="https://deathbykeystroke.com/articles/20150915-parallel-testing-and-an-iconoclastic-pilgrimage.html" />
+    <meta property="og:site_name" content="Death By Keystroke" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Parallel Testing and an Iconoclastic Pilgrimage | Death By Keystroke" />
+    <meta property="og:description" content="Green is a Perl 6 test runner that replaces prove with parallel testing, even for groups of tests inside one file, and prints clean, readable failures." />
+    <meta property="og:url" content="https://deathbykeystroke.com/articles/20150915-parallel-testing-and-an-iconoclastic-pilgrimage.html" />
+    <meta property="og:image" content="https://deathbykeystroke.com/i/art/20150915-parallel-testing-and-an-iconoclastic-pilgrimage.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Parallel Testing and an Iconoclastic Pilgrimage | Death By Keystroke" />
+    <meta name="twitter:description" content="Green is a Perl 6 test runner that replaces prove with parallel testing, even for groups of tests inside one file, and prints clean, readable failures." />
+    <meta name="twitter:image" content="https://deathbykeystroke.com/i/art/20150915-parallel-testing-and-an-iconoclastic-pilgrimage.jpg" />
+    <link rel="preload" as="image" href="/i/art/20150915-parallel-testing-and-an-iconoclastic-pilgrimage.jpg" fetchpriority="high" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"tony-o"},"datePublished":"2015-09-15","headline":"Parallel Testing and an Iconoclastic Pilgrimage","image":"https://deathbykeystroke.com/i/art/20150915-parallel-testing-and-an-iconoclastic-pilgrimage.jpg","mainEntityOfPage":"https://deathbykeystroke.com/articles/20150915-parallel-testing-and-an-iconoclastic-pilgrimage.html","url":"https://deathbykeystroke.com/articles/20150915-parallel-testing-and-an-iconoclastic-pilgrimage.html"}</script>
     <link rel="stylesheet" href="/s/style.css" />
   </head>
-  <body>
-    <div id="title">
-      <a href="/"><img alt="dbks logo" src="/i/dbks.png" /></a> <a href="/"><h1>deathbykeystroke</h1></a>
+  <body class="post" style="--h:203;--x:43%;--y:35%;--x2:36%;--y2:44%;--art:url('/i/art/20150915-parallel-testing-and-an-iconoclastic-pilgrimage.jpg')">
+    <nav class="topbar"><a class="cell" href="/">Death By Keystroke</a><a class="cell" href="/topics/programming.html">Programming</a><a class="cell on" href="/topics/raku.html">Raku</a><a class="cell" href="/topics/go.html">Go</a></nav>
+    <div class="subbar">
+      <a class="logo" href="/">DBKS</a>
+      <span class="section">Raku</span>
+      <span class="spacer"></span>
+      <a href="https://github.com/tony-o">GitHub</a>
+      <a href="https://twitter.com/oynoto">Twitter</a>
+      <a class="pill" href="https://www.patreon.com/oynot">Patreon</a>
     </div>
-    <div id="article">
-      <h1>Parallel Testing and an Iconoclastic Pilgrimage</h1>
-      <h6>// date:  2015-09-15</h6>
-      <h6>// filed: <a href="/tags/programming.html">programming</a>, <a href="/tags/rakudo.html">rakudo</a></h6>
-      <h6>// <a href="https://deathbykeystroke.com/articles/20150915-parallel-testing-and-an-iconoclastic-pilgrimage.html">perma</a></h6>
-      <br/>
 
-      <h1 id="this-is-an-article-about-green">This is an article about
-<code>Green</code></h1>
+    <header id="posthead" class=" img">
+      <h1>Parallel Testing and an Iconoclastic Pilgrimage</h1>
+      <p class="dek">Green is a Perl 6 test runner that replaces prove with parallel testing, even for groups of tests inside one file, and prints clean, readable failures.</p>
+      <div class="byline">
+        <h6>// date:  <time datetime="2015-09-15">2015-09-15</time></h6>
+        <h6>// filed: <a href="/tags/programming.html">programming</a>, <a href="/tags/rakudo.html">rakudo</a></h6>
+        <h6>// <a href="https://deathbykeystroke.com/articles/20150915-parallel-testing-and-an-iconoclastic-pilgrimage.html">perma</a></h6>
+      </div>
+    </header>
+    <div id="banner" class=" img"></div>
+    <div id="article">
+<h2 id="this-is-an-article-about-green">This is an article about
+<code>Green</code></h2>
 <p><code>Green</code> is a module I wrote with the intention of
 replacing the well loved <code>prove</code> command in favor of
 something that can parallel test all files and even perform parallel
@@ -72,7 +98,7 @@ waiting around four seconds (Group 1 has a <code>sleep 2</code> and
 Group 2 has <code>sleep 1</code> twice).</p>
 <p>*Please note that the startup time for my perl6 is anywhere between
 <code>500ms</code> and <code>1s</code>.</p>
-<h2 id="pitfalls-considerations">Pitfalls &amp; Considerations</h2>
+<h3 id="pitfalls-considerations">Pitfalls &amp; Considerations</h3>
 <ul>
 <li>Output can get jumbled if you have multiple groups testing at the
 same time, <code>test()</code> output should be cached and wait for the
@@ -87,10 +113,10 @@ trying to figure out the trace for the error</li>
 <li>Output from <code>say</code> and <code>warn</code> should be
 immediately written and unimpeded</li>
 </ul>
-<h4
+<h5
 id="why-is-it-such-a-big-deal-to-have-a-test-give-its-result-as-soon-as-its-available">Why
 is it such a big deal to have a <code>test</code> give its result as
-soon as its available?</h4>
+soon as its available?</h5>
 <p>This causes issues when tests fail. When a test fails and you need to
 print the stack trace for the test, you can't guarantee that another
 test being executed in parallel isn't busy writing to the output. This
@@ -113,8 +139,8 @@ manageable when you have several test files running at once, all trying
 to write at once.</p>
 <p>There are other ways to deal with it, I think this solution is the
 cleanest and that's why Green is built in this way.</p>
-<h4 id="other-problems-with-parallelization-and-testing">Other problems
-with parallelization and testing</h4>
+<h5 id="other-problems-with-parallelization-and-testing">Other problems
+with parallelization and testing</h5>
 <p>There exists another big issue; what about when you want to do some
 asynchronous IO and don't want to have to handle setting up your own
 <code>await</code> and returning mechanisms to get the result?
@@ -130,11 +156,11 @@ large amount of non-blocking code.</p>
 <p>Why not let the user handle that? The user can handle that, they just
 shouldn't return a <code>Promise</code> from the <code>test()</code>'s
 method.</p>
-<h4 id="considerations">Considerations</h4>
+<h5 id="considerations">Considerations</h5>
 <p>The main purpose of a testing suite is to make testing easy, having a
 stack trace not be a two step process, make the testing output simple to
 read, and to keep things simple.</p>
-<h5 id="making-test-easy">Making test easy</h5>
+<h6 id="making-test-easy">Making test easy</h6>
 <p>To run <code>Green</code> against the current directory, you have to
 simply type <code>green</code> on the command line. Done.</p>
 <p><code>Green</code> automatically <code>-Iblib -Ilib</code> and looks
@@ -181,8 +207,8 @@ class="sourceCode perl"><code class="sourceCode perl"><span id="cb6-1"><a href="
 <code>Callable</code> that <code>test</code> is passed,
 <code>Green</code> handles tossing in a sub that the test can execute
 when it's done processing. Easy doggone peasy.</p>
-<h4 id="visibility-on-stack-traces-and-easy-to-read-output">Visibility
-on stack traces and easy to read output</h4>
+<h5 id="visibility-on-stack-traces-and-easy-to-read-output">Visibility
+on stack traces and easy to read output</h5>
 <p>My only really major complaint with <code>prove</code> is that it's a
 pain to get a stack trace. Sure it gives me the first line, that's
 great. Rarely is my issue on that first line of a stack trace.
@@ -206,8 +232,8 @@ languages that are much easier to read. Sample failure output from
 <p>The output of this is easy to read. <code>set</code>s are output all
 at once along with the failures. Nothing is jumbled, it's just
 clean.</p>
-<h2 id="some-more-examples">Some more examples</h2>
-<h6 id="concise-series">Concise series</h6>
+<h3 id="some-more-examples">Some more examples</h3>
+<p class="heading" id="concise-series">Concise series</p>
 <div class="sourceCode" id="cb8"><pre
 class="sourceCode perl"><code class="sourceCode perl"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">#!/usr/bin/env perl6</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -238,7 +264,7 @@ class="sourceCode perl"><code class="sourceCode perl"><span id="cb8-1"><a href="
       [P] Prefixed 4
 
    [P] 4 of 4 passing (6528.732ms)</code></pre>
-<h6 id="failure">Failure</h6>
+<p class="heading" id="failure">Failure</p>
 <div class="sourceCode" id="cb10"><pre
 class="sourceCode perl"><code class="sourceCode perl"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">#!/usr/bin/env perl6</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -262,7 +288,7 @@ class="sourceCode perl"><code class="sourceCode perl"><span id="cb10-1"><a href=
          in block  at /Users/tonyo/projects/perl6-green/examples/../lib/Green.pm6:97
 
    [F] 0 of 2 passing (535.971ms)</code></pre>
-<h6 id="more-concise">More Concise</h6>
+<p class="heading" id="more-concise">More Concise</p>
 <div class="sourceCode" id="cb12"><pre
 class="sourceCode perl"><code class="sourceCode perl"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">#!/usr/bin/env perl6</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -290,7 +316,7 @@ class="sourceCode perl"><code class="sourceCode perl"><span id="cb12-1"><a href=
          in block  at /Users/tonyo/projects/perl6-green/examples/../lib/Green.pm6:97
 
    [F] 1 of 3 passing (602.168ms)</code></pre>
-<h6 id="parallel-tests">Parallel Tests</h6>
+<p class="heading" id="parallel-tests">Parallel Tests</p>
 <div class="sourceCode" id="cb14"><pre
 class="sourceCode perl"><code class="sourceCode perl"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">#!/usr/bin/env perl6</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -335,7 +361,7 @@ class="sourceCode perl"><code class="sourceCode perl"><span id="cb14-1"><a href=
       [P] delay 2
 
    [P] 4 of 4 passing (2629.375ms)</code></pre>
-<h6 id="series">Series</h6>
+<p class="heading" id="series">Series</p>
 <div class="sourceCode" id="cb16"><pre
 class="sourceCode perl"><code class="sourceCode perl"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">#!/usr/bin/env perl6</span></span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -378,12 +404,11 @@ class="sourceCode perl"><code class="sourceCode perl"><span id="cb16-1"><a href=
       [P] Sleep 2
 
    [P] 3 of 3 passing (3572.252ms)</code></pre>
-<h1 id="final-thoughts">Final thoughts</h1>
+<h2 id="final-thoughts">Final thoughts</h2>
 <p>Comments or PRs are welcome. You can find the repository for
 <code>Green</code> <a
 href="https://github.com/tony-o/perl6-green">here</a>. You can leave
 your rude dude peanut gallery in #perl6 if you're so inclined.</p>
-
 
     </div>
     <div id="footer">

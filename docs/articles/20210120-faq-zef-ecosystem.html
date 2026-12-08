@@ -1,31 +1,57 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>dbks - faq: zef ecosystem</title>
-   	<meta name="description" content="faq: zef ecosystem" />
+    <title>faq: zef ecosystem | Death By Keystroke</title>
+   	<meta name="description" content="Answers to common questions about the zef ecosystem and fez: what gets uploaded, why another ecosystem, where the code lives and how indexing works." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type" />
     <meta content="utf-8" http-equiv="encoding" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.2.0/styles/base16/danqing.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Big+Shoulders+Display:wght@900&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" />
+    <link rel="canonical" href="https://deathbykeystroke.com/articles/20210120-faq-zef-ecosystem.html" />
+    <meta property="og:site_name" content="Death By Keystroke" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="faq: zef ecosystem | Death By Keystroke" />
+    <meta property="og:description" content="Answers to common questions about the zef ecosystem and fez: what gets uploaded, why another ecosystem, where the code lives and how indexing works." />
+    <meta property="og:url" content="https://deathbykeystroke.com/articles/20210120-faq-zef-ecosystem.html" />
+    <meta property="og:image" content="https://deathbykeystroke.com/i/art/20210120-faq-zef-ecosystem.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="faq: zef ecosystem | Death By Keystroke" />
+    <meta name="twitter:description" content="Answers to common questions about the zef ecosystem and fez: what gets uploaded, why another ecosystem, where the code lives and how indexing works." />
+    <meta name="twitter:image" content="https://deathbykeystroke.com/i/art/20210120-faq-zef-ecosystem.jpg" />
+    <link rel="preload" as="image" href="/i/art/20210120-faq-zef-ecosystem.jpg" fetchpriority="high" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"tony-o"},"datePublished":"2021-01-20","headline":"faq: zef ecosystem","image":"https://deathbykeystroke.com/i/art/20210120-faq-zef-ecosystem.jpg","mainEntityOfPage":"https://deathbykeystroke.com/articles/20210120-faq-zef-ecosystem.html","url":"https://deathbykeystroke.com/articles/20210120-faq-zef-ecosystem.html"}</script>
     <link rel="stylesheet" href="/s/style.css" />
   </head>
-  <body>
-    <div id="title">
-      <a href="/"><img alt="dbks logo" src="/i/dbks.png" /></a> <a href="/"><h1>deathbykeystroke</h1></a>
+  <body class="post" style="--h:204;--x:24%;--y:50%;--x2:40%;--y2:45%;--art:url('/i/art/20210120-faq-zef-ecosystem.jpg')">
+    <nav class="topbar"><a class="cell" href="/">Death By Keystroke</a><a class="cell" href="/topics/programming.html">Programming</a><a class="cell on" href="/topics/raku.html">Raku</a><a class="cell" href="/topics/go.html">Go</a></nav>
+    <div class="subbar">
+      <a class="logo" href="/">DBKS</a>
+      <span class="section">Raku</span>
+      <span class="spacer"></span>
+      <a href="https://github.com/tony-o">GitHub</a>
+      <a href="https://twitter.com/oynoto">Twitter</a>
+      <a class="pill" href="https://www.patreon.com/oynot">Patreon</a>
     </div>
-    <div id="article">
-      <h1>faq: zef ecosystem</h1>
-      <h6>// date:  2021-01-20</h6>
-      <h6>// filed: <a href="/tags/programming.html">programming</a>, <a href="/tags/rakudo.html">rakudo</a></h6>
-      <h6>// <a href="https://deathbykeystroke.com/articles/20210120-faq-zef-ecosystem.html">perma</a></h6>
-      <br/>
 
-      <h2 id="whats-fez-and-whats-the-zef-eco">What's fez and what's the zef
-eco?</h2>
+    <header id="posthead" class=" img">
+      <h1>faq: zef ecosystem</h1>
+      <p class="dek">Answers to common questions about the zef ecosystem and fez: what gets uploaded, why another ecosystem, where the code lives and how indexing works.</p>
+      <div class="byline">
+        <h6>// date:  <time datetime="2021-01-20">2021-01-20</time></h6>
+        <h6>// filed: <a href="/tags/programming.html">programming</a>, <a href="/tags/rakudo.html">rakudo</a></h6>
+        <h6>// <a href="https://deathbykeystroke.com/articles/20210120-faq-zef-ecosystem.html">perma</a></h6>
+      </div>
+    </header>
+    <div id="banner" class=" img"></div>
+    <div id="article">
+<h3 id="whats-fez-and-whats-the-zef-eco">What's fez and what's the zef
+eco?</h3>
 <p>Fez is the tool used for uploading your dists to the zef ecosystem.
 Subquestion: why the name fez? Surely it does the opposite of zef and
 should be named as such.</p>
-<h2 id="whats-being-uploaded">What's being uploaded?</h2>
+<h3 id="whats-being-uploaded">What's being uploaded?</h3>
 <p>If you're in a git repo then fez is creating the archives using</p>
 <pre><code>git archive --format tar ...
 gzip ...</code></pre>
@@ -34,8 +60,8 @@ gzip ...</code></pre>
 <p>If you'd like to upload a hand rolled archive (tar.gz) then you can
 use</p>
 <pre><code>fez upload --file &lt;path to your artisinal tar.gz&gt;</code></pre>
-<h2 id="why-yae-yet-another-ecosystem">Why YAE (yet another
-ecosystem)?</h2>
+<h3 id="why-yae-yet-another-ecosystem">Why YAE (yet another
+ecosystem)?</h3>
 <p>we have p6c. (yup.) we have cpan. (ok.)</p>
 <p>what's wrong with these?</p>
 <p><em>Reason 1:</em> neither of those repositories are more than
@@ -78,21 +104,21 @@ is spent making a system usable rather than starting from usable and
 making it awesome. Submitting patches to cpan is great but it seems more
 than obnoxious to introduce side effects into a system that's serving
 perl so well.</p>
-<h3 id="other-reasons-in-no-particular-order">Other reasons in no
-particular order:</h3>
+<h4 id="other-reasons-in-no-particular-order">Other reasons in no
+particular order:</h4>
 <p>cpan: is very tedious to use and register with.</p>
 <p>p6c: versions are volatile if specific commits aren't used in the
 source and getting bug fixes is irritating if the author forgets to
 update the meta (you can get around it with
 <code>zef install --force.</code></p>
-<h2 id="where-can-i-browse-the-zef-ecosystem-packages">Where can I
-browse the zef ecosystem packages?</h2>
+<h3 id="where-can-i-browse-the-zef-ecosystem-packages">Where can I
+browse the zef ecosystem packages?</h3>
 <p>Currently only <a href="https://raku.land">rakuland</a> is indexing
 the ecosystem in the browser. If you'd like to just peek at everything
 available you can see the JSON index at <a
 href="https://360.zef.pm">360.zef.pm</a>.</p>
-<h2 id="so-what-does-zef-eco-do-then">So what does zef eco do,
-then?</h2>
+<h3 id="so-what-does-zef-eco-do-then">So what does zef eco do,
+then?</h3>
 <p>The zef eco has quality control around the version and auth of the
 dists being uploaded.</p>
 <p>Does this dist already exist? If yes, it won't be indexed.</p>
@@ -100,21 +126,20 @@ dists being uploaded.</p>
 indexed.</p>
 <p>Does the META auth match the uploader? If not, then it won't be
 indexed.</p>
-<h2 id="wheres-the-server-code-dude">Where's the server code, dude?</h2>
+<h3 id="wheres-the-server-code-dude">Where's the server code, dude?</h3>
 <p>Short answer: there isn't any.</p>
 <p>Longer answer: the ecosystem is running on AWS lambda, S3, and
 cloudfront. All of the login/upload logic exists inside of a function in
 lambdas. There are back ups but the code itself isn't organized in any
 way that it can be exposed.</p>
-<h2 id="indexing">Indexing:</h2>
-<h4 id="what-happens-if-my-module-index-fails">What happens if my module
-index fails?</h4>
+<h3 id="indexing">Indexing:</h3>
+<h5 id="what-happens-if-my-module-index-fails">What happens if my module
+index fails?</h5>
 <p>You'll get an email.</p>
-<h4 id="how-frequently-does-zef-eco-index">How frequently does zef eco
-index?</h4>
+<h5 id="how-frequently-does-zef-eco-index">How frequently does zef eco
+index?</h5>
 <p>As soon as you upload. The TTL on caching (at this very moment) is
 set to two minutes, so you'll have to wait at least that long.</p>
-
 
     </div>
     <div id="footer">

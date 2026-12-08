@@ -1,6 +1,7 @@
 Real Macros in Go
 real-macros-in-go
 golang, programming
+Using the C preprocessor and a Makefile to get real macros in Go, with examples for map, filter and error handling.
 
 ## So, you want real macros?
 

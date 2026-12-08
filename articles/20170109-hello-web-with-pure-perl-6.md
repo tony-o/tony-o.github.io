@@ -1,6 +1,7 @@
 Hello Web! with Purée Perl 6
 hello-web-with-pure-perl-6
 programming, rakudo
+A walkthrough of building a website in Perl 6 with Hiker, a small web framework: the model, controller, path and template, start to finish.
 
 ## Let's build a website.
 

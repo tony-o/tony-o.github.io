@@ -1,26 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>dbks - zef ++ ecosystem</title>
-   	<meta name="description" content="zef ++ ecosystem" />
+    <title>zef ++ ecosystem | Death By Keystroke</title>
+   	<meta name="description" content="A proposal to make the git-hosted Raku module ecosystem available to zef, plus an early look at upload tools for module authors." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type" />
     <meta content="utf-8" http-equiv="encoding" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.2.0/styles/base16/danqing.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Big+Shoulders+Display:wght@900&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" />
+    <link rel="canonical" href="https://deathbykeystroke.com/articles/20200121-zef--ecosystem.html" />
+    <meta property="og:site_name" content="Death By Keystroke" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="zef ++ ecosystem | Death By Keystroke" />
+    <meta property="og:description" content="A proposal to make the git-hosted Raku module ecosystem available to zef, plus an early look at upload tools for module authors." />
+    <meta property="og:url" content="https://deathbykeystroke.com/articles/20200121-zef--ecosystem.html" />
+    <meta property="og:image" content="https://deathbykeystroke.com/i/art/20200121-zef--ecosystem.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="zef ++ ecosystem | Death By Keystroke" />
+    <meta name="twitter:description" content="A proposal to make the git-hosted Raku module ecosystem available to zef, plus an early look at upload tools for module authors." />
+    <meta name="twitter:image" content="https://deathbykeystroke.com/i/art/20200121-zef--ecosystem.jpg" />
+    <link rel="preload" as="image" href="/i/art/20200121-zef--ecosystem.jpg" fetchpriority="high" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"tony-o"},"datePublished":"2020-01-21","headline":"zef ++ ecosystem","image":"https://deathbykeystroke.com/i/art/20200121-zef--ecosystem.jpg","mainEntityOfPage":"https://deathbykeystroke.com/articles/20200121-zef--ecosystem.html","url":"https://deathbykeystroke.com/articles/20200121-zef--ecosystem.html"}</script>
     <link rel="stylesheet" href="/s/style.css" />
   </head>
-  <body>
-    <div id="title">
-      <a href="/"><img alt="dbks logo" src="/i/dbks.png" /></a> <a href="/"><h1>deathbykeystroke</h1></a>
+  <body class="post" style="--h:273;--x:23%;--y:44%;--x2:68%;--y2:67%;--art:url('/i/art/20200121-zef--ecosystem.jpg')">
+    <nav class="topbar"><a class="cell" href="/">Death By Keystroke</a><a class="cell" href="/topics/programming.html">Programming</a><a class="cell on" href="/topics/raku.html">Raku</a><a class="cell" href="/topics/go.html">Go</a></nav>
+    <div class="subbar">
+      <a class="logo" href="/">DBKS</a>
+      <span class="section">Raku</span>
+      <span class="spacer"></span>
+      <a href="https://github.com/tony-o">GitHub</a>
+      <a href="https://twitter.com/oynoto">Twitter</a>
+      <a class="pill" href="https://www.patreon.com/oynot">Patreon</a>
     </div>
-    <div id="article">
-      <h1>zef ++ ecosystem</h1>
-      <h6>// date:  2020-01-21</h6>
-      <h6>// filed: <a href="/tags/programming.html">programming</a>, <a href="/tags/rakudo.html">rakudo</a></h6>
-      <h6>// <a href="https://deathbykeystroke.com/articles/20200121-zef--ecosystem.html">perma</a></h6>
-      <br/>
 
-      <p>TLDR; making the entire git ecosystem available to zef is in testing
+    <header id="posthead" class=" img">
+      <h1>zef ++ ecosystem</h1>
+      <p class="dek">A proposal to make the git-hosted Raku module ecosystem available to zef, plus an early look at upload tools for module authors.</p>
+      <div class="byline">
+        <h6>// date:  <time datetime="2020-01-21">2020-01-21</time></h6>
+        <h6>// filed: <a href="/tags/programming.html">programming</a>, <a href="/tags/rakudo.html">rakudo</a></h6>
+        <h6>// <a href="https://deathbykeystroke.com/articles/20200121-zef--ecosystem.html">perma</a></h6>
+      </div>
+    </header>
+    <div id="banner" class=" img"></div>
+    <div id="article">
+<p>TLDR; making the entire git ecosystem available to zef is in testing
 and should be available soon. Module author tools are in early alpha
 phase and, if you'd like to contribute, please contact @tony-o on
 freenode.</p>
@@ -55,7 +81,6 @@ ecosystem list to zef with info on how to obtain the module.</p>
 interested in helping or testing this tool so we can make it ready for
 production then please contact <code>tony-o</code> in any of the
 <code>#raku</code> channels.</p>
-
 
     </div>
     <div id="footer">

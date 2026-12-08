@@ -1,26 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>dbks - The Life of Raku Module Authoring</title>
-   	<meta name="description" content="The Life of Raku Module Authoring" />
+    <title>The Life of Raku Module Authoring | Death By Keystroke</title>
+   	<meta name="description" content="Writing your first Raku module from start to finish: build a ROT13 module, then register, check and publish it to the zef ecosystem with fez." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type" />
     <meta content="utf-8" http-equiv="encoding" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.2.0/styles/base16/danqing.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Big+Shoulders+Display:wght@900&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" />
+    <link rel="canonical" href="https://deathbykeystroke.com/articles/20211222-the-life-of-raku-module-authoring.html" />
+    <meta property="og:site_name" content="Death By Keystroke" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="The Life of Raku Module Authoring | Death By Keystroke" />
+    <meta property="og:description" content="Writing your first Raku module from start to finish: build a ROT13 module, then register, check and publish it to the zef ecosystem with fez." />
+    <meta property="og:url" content="https://deathbykeystroke.com/articles/20211222-the-life-of-raku-module-authoring.html" />
+    <meta property="og:image" content="https://deathbykeystroke.com/i/art/20211222-the-life-of-raku-module-authoring.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="The Life of Raku Module Authoring | Death By Keystroke" />
+    <meta name="twitter:description" content="Writing your first Raku module from start to finish: build a ROT13 module, then register, check and publish it to the zef ecosystem with fez." />
+    <meta name="twitter:image" content="https://deathbykeystroke.com/i/art/20211222-the-life-of-raku-module-authoring.jpg" />
+    <link rel="preload" as="image" href="/i/art/20211222-the-life-of-raku-module-authoring.jpg" fetchpriority="high" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"tony-o"},"datePublished":"2021-12-22","headline":"The Life of Raku Module Authoring","image":"https://deathbykeystroke.com/i/art/20211222-the-life-of-raku-module-authoring.jpg","mainEntityOfPage":"https://deathbykeystroke.com/articles/20211222-the-life-of-raku-module-authoring.html","url":"https://deathbykeystroke.com/articles/20211222-the-life-of-raku-module-authoring.html"}</script>
     <link rel="stylesheet" href="/s/style.css" />
   </head>
-  <body>
-    <div id="title">
-      <a href="/"><img alt="dbks logo" src="/i/dbks.png" /></a> <a href="/"><h1>deathbykeystroke</h1></a>
+  <body class="post" style="--h:262;--x:72%;--y:57%;--x2:56%;--y2:79%;--art:url('/i/art/20211222-the-life-of-raku-module-authoring.jpg')">
+    <nav class="topbar"><a class="cell" href="/">Death By Keystroke</a><a class="cell" href="/topics/programming.html">Programming</a><a class="cell on" href="/topics/raku.html">Raku</a><a class="cell" href="/topics/go.html">Go</a></nav>
+    <div class="subbar">
+      <a class="logo" href="/">DBKS</a>
+      <span class="section">Raku</span>
+      <span class="spacer"></span>
+      <a href="https://github.com/tony-o">GitHub</a>
+      <a href="https://twitter.com/oynoto">Twitter</a>
+      <a class="pill" href="https://www.patreon.com/oynot">Patreon</a>
     </div>
-    <div id="article">
-      <h1>The Life of Raku Module Authoring</h1>
-      <h6>// date:  2021-12-22</h6>
-      <h6>// filed: <a href="/tags/rakudo.html">rakudo</a>, <a href="/tags/programming.html">programming</a></h6>
-      <h6>// <a href="https://deathbykeystroke.com/articles/20211222-the-life-of-raku-module-authoring.html">perma</a></h6>
-      <br/>
 
-      <p>Hello, world! This article is a lot about <code>fez</code> and how
+    <header id="posthead" class=" img">
+      <h1>The Life of Raku Module Authoring</h1>
+      <p class="dek">Writing your first Raku module from start to finish: build a ROT13 module, then register, check and publish it to the zef ecosystem with fez.</p>
+      <div class="byline">
+        <h6>// date:  <time datetime="2021-12-22">2021-12-22</time></h6>
+        <h6>// filed: <a href="/tags/rakudo.html">rakudo</a>, <a href="/tags/programming.html">programming</a></h6>
+        <h6>// <a href="https://deathbykeystroke.com/articles/20211222-the-life-of-raku-module-authoring.html">perma</a></h6>
+      </div>
+    </header>
+    <div id="banner" class=" img"></div>
+    <div id="article">
+<p>Hello, world! This article is a lot about <code>fez</code> and how
 you can get started writing your first module and making it available to
 other users. Presuming you have <code>rakudo</code> and <code>zef</code>
 installed, install <code>fez</code>!</p>
@@ -58,7 +84,7 @@ next set of commands all run smoothly. Now we can start writing the
 actual module, let's write ROT13 since it's a fairly easy problem to
 solve and this article really is less about module content than how to
 get working with <code>fez</code>.</p>
-<h2 id="writing-the-module">Writing the Module</h2>
+<h3 id="writing-the-module">Writing the Module</h3>
 <p>Our module directory structure:</p>
 <pre><code>.
 ├── lib
@@ -137,16 +163,16 @@ how rakudo knows which file to look for your class/module in.</li>
 <p>Let's whip up a quick ROT13 module, in <code>lib/ROT13.rakumod</code>
 dump the following</p>
 <div class="sourceCode" id="cb4"><pre
-class="sourceCode raku"><code class="sourceCode raku"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>unit <span class="kw">module</span> ROT13;</span>
+class="sourceCode raku"><code class="sourceCode raku"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>unit <span class="kw">module</span> <span class="dt">ROT13</span>;</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="bu">sub</span> rot13<span class="kw">(</span><span class="dt">Str</span><span class="kw">()</span> <span class="va">$_</span><span class="kw">)</span> <span class="kw">is</span> <span class="bu">export</span> <span class="kw">{</span> <span class="kw">.</span>trans<span class="kw">(</span><span class="ch">&#39;</span><span class="st">a..zA..Z</span><span class="ch">&#39;</span><span class="kw">=&gt;</span><span class="ch">&#39;</span><span class="st">n..za..mN..ZA..Z</span><span class="ch">&#39;</span><span class="kw">)</span> <span class="kw">}</span></span></code></pre></div>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="bu">sub</span> rot13(<span class="dt">Str</span>() <span class="va">$_</span>) <span class="kw">is</span> <span class="bu">export</span> { <span class="op">.</span>trans(<span class="ch">&#39;</span><span class="st">a..zA..Z</span><span class="ch">&#39;</span><span class="op">=&gt;</span><span class="ch">&#39;</span><span class="st">n..za..mN..ZA..Z</span><span class="ch">&#39;</span>) }</span></code></pre></div>
 <p>Great, you can test it now (from the root of your module directory)
 with <code>raku -I. -e 'use ROT13; say rot13("hello, WoRlD!");</code>.
 You should get output of <code>uryyb, JbEyQ!</code>.</p>
 <p>Now fill in your test files and run the tests with
 <code>zef test .</code></p>
-<h2 id="publishing-your-module">Publishing Your Module</h2>
-<h3 id="register">Register</h3>
+<h3 id="publishing-your-module">Publishing Your Module</h3>
+<h4 id="register">Register</h4>
 <p>If you're not registered with fez, now's the time!</p>
 <pre><code>$ fez register
 &gt;&gt;= Email: omitted@somewhere.com
@@ -156,19 +182,19 @@ You should get output of <code>uryyb, JbEyQ!</code>.</p>
 &gt;&gt;= Username: tony-o
 &gt;&gt;= Password:
 &gt;&gt;= Login successful, you can now upload dists</code></pre>
-<h3 id="check-yourself">Check Yourself</h3>
+<h4 id="check-yourself">Check Yourself</h4>
 <pre><code>$ fez checkbuild
 &gt;&gt;= Inspecting ./META6.json
 &gt;&gt;= meta&lt;provides&gt; looks OK
 &gt;&gt;= meta&lt;resources&gt; looks OK
 &gt;&gt;= ROT13:ver&lt;0.0.1&gt;:auth&lt;zef:tony-o&gt; looks OK</code></pre>
 <p>Oh snap, we're lookin' good!</p>
-<h3 id="publish">Publish</h3>
+<h4 id="publish">Publish</h4>
 <pre><code>$ fez upload
 &gt;&gt;= Hey! You did it! Your dist will be indexed shortly.</code></pre>
 <p>Only thing to note here is that if there's a problem indexing your
 module then you'll receive an email with the gripe.</p>
-<h2 id="further-reading">Further Reading</h2>
+<h3 id="further-reading">Further Reading</h3>
 <p>You can read more about <code>fez</code> here:</p>
 <ul>
 <li><a
@@ -189,7 +215,6 @@ the Architecture</a></li>
 <p>That's it! If there's other things you'd like to know about fez, zef,
 or ecosystems then send <code>tony-o</code> some chat in IRC or an
 email!</p>
-
 
     </div>
     <div id="footer">

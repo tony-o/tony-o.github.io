@@ -1,6 +1,7 @@
 faq: zef ecosystem
 faq-zef-ecosystem
 programming, rakudo
+Answers to common questions about the zef ecosystem and fez: what gets uploaded, why another ecosystem, where the code lives and how indexing works.
 
 ## What's fez and what's the zef eco?
 

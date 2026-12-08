@@ -1,6 +1,7 @@
 Fez Goes Full Dist
 fez-goes-full-dist
 rakudo,programming
+What's new in fez: project skeletons, dependency and resource management, a review step, command guessing and a verbose flag for bug reports.
 
 # Fez Goes Full Dist
 

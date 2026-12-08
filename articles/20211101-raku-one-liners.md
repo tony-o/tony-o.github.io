@@ -1,6 +1,7 @@
 Raku One Liners
 raku-one-liners
 rakudo
+A running collection of Raku one-liners, such as listing every file under a directory or testing whether elements appear in another array.
 
 This page will get updated once in a while
 

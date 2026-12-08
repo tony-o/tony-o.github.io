@@ -1,27 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>dbks - {{title}}</title>
-   	<meta name="description" content="{{title}}" />
+    <title>{{pagetitle}}</title>
+   	<meta name="description" content="{{desc}}" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type" />
     <meta content="utf-8" http-equiv="encoding" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.2.0/styles/base16/danqing.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Big+Shoulders+Display:wght@900&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" />
+    {{seo}}
     <link rel="stylesheet" href="/s/style.css" />
   </head>
-  <body>
-    <div id="title">
-      <a href="/"><img alt="dbks logo" src="/i/dbks.png" /></a> <a href="/"><h1>deathbykeystroke</h1></a>
-    </div>
-    <div id="article">
+  <body class="post" style="{{style}}">
+{{nav}}
+    <header id="posthead" class="{{artclass}}">
       <h1>{{title}}</h1>
-      <h6>// date:  {{date}}</h6>
-      <h6>// filed: {{taglinks}}</h6>
-      <h6>// <a href="https://deathbykeystroke.com/{{link}}">perma</a></h6>
-      <br/>
-
-      {{content}}
-
+      <p class="dek">{{dek}}</p>
+      <div class="byline">
+        <h6>// date:  <time datetime="{{date}}">{{date}}</time></h6>
+        <h6>// filed: {{taglinks}}</h6>
+        <h6>// <a href="https://deathbykeystroke.com/{{link}}">perma</a></h6>
+      </div>
+    </header>
+    <div id="banner" class="{{artclass}}">{{art}}</div>
+    <div id="article">
+{{content}}
     </div>
     <div id="footer">
       <h6>// social twitter:<a href="https://twitter.com/oynoto">@oynoto</a>, patreon:<a href="https://www.patreon.com/oynot">@oynot</a>, github:<a href="https://github.com/tony-o">tony-o</a></h6>

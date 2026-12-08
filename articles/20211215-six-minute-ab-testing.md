@@ -1,6 +1,7 @@
 Six Minute AB Testing
 six-minute-ab-testing
 programming, golang
+Roll your own A/B testing: use hashing to put users in buckets so they always see the same variant, then check how evenly the buckets fill.
 
 So, you want to roll features out slowly or maybe you just want to dip your toes in the water to try out that shiny new button.  Great! AB testing has multitudes of methodologies, articles, and optometrists working on the problem.  Let's roll our own and then explore the edge cases, problems, and considerations involved with AB testing.
 

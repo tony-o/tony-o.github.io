@@ -1,38 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>dbks - Raku One Liners</title>
-   	<meta name="description" content="Raku One Liners" />
+    <title>Raku One Liners | Death By Keystroke</title>
+   	<meta name="description" content="A running collection of Raku one-liners, such as listing every file under a directory or testing whether elements appear in another array." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type" />
     <meta content="utf-8" http-equiv="encoding" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.2.0/styles/base16/danqing.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Big+Shoulders+Display:wght@900&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" />
+    <link rel="canonical" href="https://deathbykeystroke.com/articles/20211101-raku-one-liners.html" />
+    <meta property="og:site_name" content="Death By Keystroke" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Raku One Liners | Death By Keystroke" />
+    <meta property="og:description" content="A running collection of Raku one-liners, such as listing every file under a directory or testing whether elements appear in another array." />
+    <meta property="og:url" content="https://deathbykeystroke.com/articles/20211101-raku-one-liners.html" />
+    <meta property="og:image" content="https://deathbykeystroke.com/i/art/20211101-raku-one-liners.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Raku One Liners | Death By Keystroke" />
+    <meta name="twitter:description" content="A running collection of Raku one-liners, such as listing every file under a directory or testing whether elements appear in another array." />
+    <meta name="twitter:image" content="https://deathbykeystroke.com/i/art/20211101-raku-one-liners.jpg" />
+    <link rel="preload" as="image" href="/i/art/20211101-raku-one-liners.jpg" fetchpriority="high" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"tony-o"},"datePublished":"2021-11-01","headline":"Raku One Liners","image":"https://deathbykeystroke.com/i/art/20211101-raku-one-liners.jpg","mainEntityOfPage":"https://deathbykeystroke.com/articles/20211101-raku-one-liners.html","url":"https://deathbykeystroke.com/articles/20211101-raku-one-liners.html"}</script>
     <link rel="stylesheet" href="/s/style.css" />
   </head>
-  <body>
-    <div id="title">
-      <a href="/"><img alt="dbks logo" src="/i/dbks.png" /></a> <a href="/"><h1>deathbykeystroke</h1></a>
+  <body class="post" style="--h:144;--x:24%;--y:43%;--x2:88%;--y2:59%;--art:url('/i/art/20211101-raku-one-liners.jpg')">
+    <nav class="topbar"><a class="cell" href="/">Death By Keystroke</a><a class="cell" href="/topics/programming.html">Programming</a><a class="cell on" href="/topics/raku.html">Raku</a><a class="cell" href="/topics/go.html">Go</a></nav>
+    <div class="subbar">
+      <a class="logo" href="/">DBKS</a>
+      <span class="section">Raku</span>
+      <span class="spacer"></span>
+      <a href="https://github.com/tony-o">GitHub</a>
+      <a href="https://twitter.com/oynoto">Twitter</a>
+      <a class="pill" href="https://www.patreon.com/oynot">Patreon</a>
     </div>
-    <div id="article">
+
+    <header id="posthead" class=" img">
       <h1>Raku One Liners</h1>
-      <h6>// date:  2021-11-01</h6>
-      <h6>// filed: <a href="/tags/rakudo.html">rakudo</a></h6>
-      <h6>// <a href="https://deathbykeystroke.com/articles/20211101-raku-one-liners.html">perma</a></h6>
-      <br/>
-
-      <p>This page will get updated once in a while</p>
-<h3 id="array-elements-in-another-array">Array elements in another
-array</h3>
+      <p class="dek">A running collection of Raku one-liners, such as listing every file under a directory or testing whether elements appear in another array.</p>
+      <div class="byline">
+        <h6>// date:  <time datetime="2021-11-01">2021-11-01</time></h6>
+        <h6>// filed: <a href="/tags/rakudo.html">rakudo</a></h6>
+        <h6>// <a href="https://deathbykeystroke.com/articles/20211101-raku-one-liners.html">perma</a></h6>
+      </div>
+    </header>
+    <div id="banner" class=" img"></div>
+    <div id="article">
+<p>This page will get updated once in a while</p>
+<h4 id="array-elements-in-another-array">Array elements in another
+array</h4>
 <div class="sourceCode" id="cb1"><pre
-class="sourceCode raku"><code class="sourceCode raku"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">say</span> <span class="kw">[&amp;&amp;]</span> <span class="kw">([||]</span> <span class="va">$_</span> ∈ <span class="kw">(</span><span class="dv">1</span><span class="kw">,</span><span class="dv">2</span><span class="kw">,</span><span class="dv">3</span><span class="kw">)</span> <span class="cf">for</span> <span class="kw">(</span><span class="dv">1</span><span class="kw">,</span> <span class="dv">2</span><span class="kw">))</span>;</span></code></pre></div>
-<h3 id="all-filesfolders-in-directory">All files/folders in
-directory</h3>
+class="sourceCode raku"><code class="sourceCode raku"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">say</span> [<span class="op">&amp;&amp;</span>] ([<span class="op">||</span>] <span class="va">$_</span> <span class="op">∈</span> (<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>) <span class="cf">for</span> (<span class="dv">1</span>, <span class="dv">2</span>));</span></code></pre></div>
+<h4 id="all-filesfolders-in-directory">All files/folders in
+directory</h4>
 <div class="sourceCode" id="cb2"><pre
-class="sourceCode raku"><code class="sourceCode raku"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">my</span> <span class="va">@files</span> <span class="kw">=</span> <span class="kw">-&gt;</span> <span class="dt">IO</span><span class="kw">()</span> <span class="va">$a</span> <span class="kw">{</span> <span class="kw">my</span> <span class="va">&amp;s</span> <span class="kw">=</span> <span class="va">&amp;</span><span class="at">?</span><span class="va">BLOCK</span>; <span class="kw">|(</span><span class="va">$_</span><span class="kw">.</span>d <span class="kw">??</span> <span class="kw">|(</span><span class="va">$_</span><span class="kw">,</span>s<span class="kw">(</span><span class="va">$_</span><span class="kw">))</span> <span class="kw">!!</span> <span class="va">$_</span> <span class="cf">for</span> <span class="va">$a</span><span class="kw">.</span>dir<span class="kw">)</span> <span class="kw">}(</span><span class="ch">&#39;</span><span class="st">/tmp</span><span class="ch">&#39;</span><span class="kw">)</span>;</span></code></pre></div>
-<h4 id="just-files">Just files</h4>
+class="sourceCode raku"><code class="sourceCode raku"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">my</span> <span class="va">@files</span> <span class="op">= -&gt;</span> <span class="dt">IO</span>() <span class="va">$a</span> { <span class="kw">my</span> <span class="va">&amp;s</span> <span class="op">=</span> <span class="va">&amp;</span><span class="at">?</span><span class="va">BLOCK</span>; <span class="op">|</span>(<span class="va">$_</span><span class="op">.</span>d <span class="op">?? |</span>(<span class="va">$_</span>,s(<span class="va">$_</span>)) <span class="op">!!</span> <span class="va">$_</span> <span class="cf">for</span> <span class="va">$a</span><span class="op">.</span>dir) }(<span class="ch">&#39;</span><span class="st">/tmp</span><span class="ch">&#39;</span>);</span></code></pre></div>
+<h5 id="just-files">Just files</h5>
 <div class="sourceCode" id="cb3"><pre
-class="sourceCode raku"><code class="sourceCode raku"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">my</span> <span class="va">@files</span> <span class="kw">=</span> <span class="kw">-&gt;</span> <span class="dt">IO</span><span class="kw">()</span> <span class="va">$a</span> <span class="kw">{</span> <span class="kw">my</span> <span class="va">&amp;s</span> <span class="kw">=</span> <span class="va">&amp;</span><span class="at">?</span><span class="va">BLOCK</span>; <span class="kw">|(</span><span class="va">$_</span><span class="kw">.</span>d <span class="kw">??</span> <span class="kw">|</span>s<span class="kw">(</span><span class="va">$_</span><span class="kw">)</span> <span class="kw">!!</span> <span class="va">$_</span> <span class="cf">for</span> <span class="va">$a</span><span class="kw">.</span>dir<span class="kw">)</span> <span class="kw">}(</span><span class="ch">&#39;</span><span class="st">/tmp</span><span class="ch">&#39;</span><span class="kw">)</span>;</span></code></pre></div>
-
+class="sourceCode raku"><code class="sourceCode raku"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">my</span> <span class="va">@files</span> <span class="op">= -&gt;</span> <span class="dt">IO</span>() <span class="va">$a</span> { <span class="kw">my</span> <span class="va">&amp;s</span> <span class="op">=</span> <span class="va">&amp;</span><span class="at">?</span><span class="va">BLOCK</span>; <span class="op">|</span>(<span class="va">$_</span><span class="op">.</span>d <span class="op">?? |</span>s(<span class="va">$_</span>) <span class="op">!!</span> <span class="va">$_</span> <span class="cf">for</span> <span class="va">$a</span><span class="op">.</span>dir) }(<span class="ch">&#39;</span><span class="st">/tmp</span><span class="ch">&#39;</span>);</span></code></pre></div>
 
     </div>
     <div id="footer">

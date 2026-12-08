@@ -1,6 +1,7 @@
 Rakudo Nightly & Faster CI
 rakudo-nightly--faster-ci
 programming, rakudo
+Faster CI for Raku modules using a Docker image of nightly Rakudo, with ready-to-copy configs for Travis CI and Circle CI.
 
 This article is going to walk through using a docker image to CI little modules on Circle CI and Travis CI - tl;dr just copy the appropriate config files for your choice of CI and modify for system dependencies.
 

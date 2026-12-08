@@ -1,6 +1,7 @@
 The Life of Raku Module Authoring
 the-life-of-raku-module-authoring
 rakudo, programming
+Writing your first Raku module from start to finish: build a ROT13 module, then register, check and publish it to the zef ecosystem with fez.
 
 Hello, world! This article is a lot about `fez` and how you can get started writing your first module and making it available to other users. Presuming you have `rakudo` and `zef` installed, install `fez`!
 

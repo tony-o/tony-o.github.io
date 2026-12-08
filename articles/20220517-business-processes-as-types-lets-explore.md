@@ -1,6 +1,7 @@
 Business Processes as Types, Let's Explore
 business-processes-as-types-lets-explore
 golang, programming
+Modeling business processes as types in Go so the steps chain together readably, without a pile of repeated error checks.
 
 A conversation arose where business processes _as_ type safe mutators is possible but too complicated to do in practice.  It doesn't have to be and, in fact, isn't that difficult to do if you spend some time thinking prior to hamfisting the keyboard.
 

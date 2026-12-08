@@ -1,26 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>dbks - Building a Cro App - Part B</title>
-   	<meta name="description" content="Building a Cro App - Part B" />
+    <title>Building a Cro App - Part B | Death By Keystroke</title>
+   	<meta name="description" content="Building a Cro app, part two: deploying with a systemd service, Apache as a reverse proxy, and a free SSL certificate from Let's Encrypt." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type" />
     <meta content="utf-8" http-equiv="encoding" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.2.0/styles/base16/danqing.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Big+Shoulders+Display:wght@900&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" />
+    <link rel="canonical" href="https://deathbykeystroke.com/articles/20220923-building-a-cro-app-part-b.html" />
+    <meta property="og:site_name" content="Death By Keystroke" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Building a Cro App - Part B | Death By Keystroke" />
+    <meta property="og:description" content="Building a Cro app, part two: deploying with a systemd service, Apache as a reverse proxy, and a free SSL certificate from Let's Encrypt." />
+    <meta property="og:url" content="https://deathbykeystroke.com/articles/20220923-building-a-cro-app-part-b.html" />
+    <meta property="og:image" content="https://deathbykeystroke.com/i/art/20220923-building-a-cro-app-part-b.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Building a Cro App - Part B | Death By Keystroke" />
+    <meta name="twitter:description" content="Building a Cro app, part two: deploying with a systemd service, Apache as a reverse proxy, and a free SSL certificate from Let's Encrypt." />
+    <meta name="twitter:image" content="https://deathbykeystroke.com/i/art/20220923-building-a-cro-app-part-b.jpg" />
+    <link rel="preload" as="image" href="/i/art/20220923-building-a-cro-app-part-b.jpg" fetchpriority="high" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"tony-o"},"datePublished":"2022-09-23","headline":"Building a Cro App - Part B","image":"https://deathbykeystroke.com/i/art/20220923-building-a-cro-app-part-b.jpg","mainEntityOfPage":"https://deathbykeystroke.com/articles/20220923-building-a-cro-app-part-b.html","url":"https://deathbykeystroke.com/articles/20220923-building-a-cro-app-part-b.html"}</script>
     <link rel="stylesheet" href="/s/style.css" />
   </head>
-  <body>
-    <div id="title">
-      <a href="/"><img alt="dbks logo" src="/i/dbks.png" /></a> <a href="/"><h1>deathbykeystroke</h1></a>
+  <body class="post" style="--h:120;--x:40%;--y:10%;--x2:45%;--y2:68%;--art:url('/i/art/20220923-building-a-cro-app-part-b.jpg')">
+    <nav class="topbar"><a class="cell" href="/">Death By Keystroke</a><a class="cell" href="/topics/programming.html">Programming</a><a class="cell on" href="/topics/raku.html">Raku</a><a class="cell" href="/topics/go.html">Go</a></nav>
+    <div class="subbar">
+      <a class="logo" href="/">DBKS</a>
+      <span class="section">Raku</span>
+      <span class="spacer"></span>
+      <a href="https://github.com/tony-o">GitHub</a>
+      <a href="https://twitter.com/oynoto">Twitter</a>
+      <a class="pill" href="https://www.patreon.com/oynot">Patreon</a>
     </div>
-    <div id="article">
-      <h1>Building a Cro App - Part B</h1>
-      <h6>// date:  2022-09-23</h6>
-      <h6>// filed: <a href="/tags/rakudo.html">rakudo</a>, <a href="/tags/programming.html">programming</a>, <a href="/tags/systems.html">systems</a></h6>
-      <h6>// <a href="https://deathbykeystroke.com/articles/20220923-building-a-cro-app-part-b.html">perma</a></h6>
-      <br/>
 
-      <p>We have our Cro app built, authenticating, and doing all kinds of fun
+    <header id="posthead" class=" img">
+      <h1>Building a Cro App - Part B</h1>
+      <p class="dek">Building a Cro app, part two: deploying with a systemd service, Apache as a reverse proxy, and a free SSL certificate from Let's Encrypt.</p>
+      <div class="byline">
+        <h6>// date:  <time datetime="2022-09-23">2022-09-23</time></h6>
+        <h6>// filed: <a href="/tags/rakudo.html">rakudo</a>, <a href="/tags/programming.html">programming</a>, <a href="/tags/systems.html">systems</a></h6>
+        <h6>// <a href="https://deathbykeystroke.com/articles/20220923-building-a-cro-app-part-b.html">perma</a></h6>
+      </div>
+    </header>
+    <div id="banner" class=" img"></div>
+    <div id="article">
+<p>We have our Cro app built, authenticating, and doing all kinds of fun
 stuff. Let's take a look at deploying this bad wamma jamma!</p>
 <p>To do so we'll do the follow:</p>
 <ul>
@@ -28,7 +54,7 @@ stuff. Let's take a look at deploying this bad wamma jamma!</p>
 <li>Configure apache2 to serve our app</li>
 <li>Set up SSL with apache2 for our service (with Let's Encrypt)</li>
 </ul>
-<h2 id="systemd">Systemd</h2>
+<h3 id="systemd">Systemd</h3>
 <p>This section is fairly straight forward but it requires some
 consideration:</p>
 <ol>
@@ -77,7 +103,7 @@ correct any errors the app is having getting started.</p>
 to delve into service files more, <a
 href="https://www.freedesktop.org/software/systemd/man/systemd.service.html">this</a>
 is a hand resource. Onto to the tougher stuff.</p>
-<h2 id="configuring-apache">Configuring Apache</h2>
+<h3 id="configuring-apache">Configuring Apache</h3>
 <p>Getting the certificates with <code>certbot</code> prior to setting
 up apache is much easier but it's a headache when you have to renew the
 certs so we're going to make this work with apache running so there's no
@@ -163,7 +189,6 @@ restart apache2:</p>
 # systemctl restart apache2</code></pre>
 <p>Voila! That's it. That's all there is to it. If apache complains here
 then correct any errors and then restart this paragraph.</p>
-
 
     </div>
     <div id="footer">

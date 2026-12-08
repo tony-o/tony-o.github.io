@@ -1,6 +1,7 @@
 Virtual Environments in Raku
 virtual-environments-in-raku
 rakudo,programming
+Using Envy to create isolated Raku module environments, with an interprocess worker pool as the example.
 
 # Virtual Environments in Raku
 

@@ -1,6 +1,7 @@
 Refactoring HTTP::Server::Async purée
 refactoring-httpserverasync
 programming, rakudo
+Rewriting HTTP::Server::Async from scratch in Perl 6: the server role, how an HTTP server fits together, and the middleware, handler and after hooks.
 
 purée
 Even serialized HTTP servers are complicated.  Let's make one that is asynchronous for the three Fs; fun, frustration, fury.

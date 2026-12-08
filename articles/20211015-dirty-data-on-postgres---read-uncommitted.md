@@ -1,6 +1,7 @@
 Dirty Data on Postgres - Read Uncommitted
 dirty-data-on-postgres---read-uncommitted
 database, postgres
+Using Postgres replicas in Docker to mimic MySQL's Read Uncommitted, so readers aren't stuck waiting behind a long-running update.
 
 The problem: long running update transactions prevent users from retrieving data from your Postgres database while the lock is active.
 

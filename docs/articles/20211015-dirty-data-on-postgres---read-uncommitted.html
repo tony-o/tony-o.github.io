@@ -1,36 +1,62 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>dbks - Dirty Data on Postgres - Read Uncommitted</title>
-   	<meta name="description" content="Dirty Data on Postgres - Read Uncommitted" />
+    <title>Dirty Data on Postgres - Read Uncommitted | Death By Keystroke</title>
+   	<meta name="description" content="Using Postgres replicas in Docker to mimic MySQL's Read Uncommitted, so readers aren't stuck waiting behind a long-running update." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type" />
     <meta content="utf-8" http-equiv="encoding" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.2.0/styles/base16/danqing.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Big+Shoulders+Display:wght@900&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" />
+    <link rel="canonical" href="https://deathbykeystroke.com/articles/20211015-dirty-data-on-postgres---read-uncommitted.html" />
+    <meta property="og:site_name" content="Death By Keystroke" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Dirty Data on Postgres - Read Uncommitted | Death By Keystroke" />
+    <meta property="og:description" content="Using Postgres replicas in Docker to mimic MySQL's Read Uncommitted, so readers aren't stuck waiting behind a long-running update." />
+    <meta property="og:url" content="https://deathbykeystroke.com/articles/20211015-dirty-data-on-postgres---read-uncommitted.html" />
+    <meta property="og:image" content="https://deathbykeystroke.com/i/art/20211015-dirty-data-on-postgres---read-uncommitted.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Dirty Data on Postgres - Read Uncommitted | Death By Keystroke" />
+    <meta name="twitter:description" content="Using Postgres replicas in Docker to mimic MySQL's Read Uncommitted, so readers aren't stuck waiting behind a long-running update." />
+    <meta name="twitter:image" content="https://deathbykeystroke.com/i/art/20211015-dirty-data-on-postgres---read-uncommitted.jpg" />
+    <link rel="preload" as="image" href="/i/art/20211015-dirty-data-on-postgres---read-uncommitted.jpg" fetchpriority="high" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"tony-o"},"datePublished":"2021-10-15","headline":"Dirty Data on Postgres - Read Uncommitted","image":"https://deathbykeystroke.com/i/art/20211015-dirty-data-on-postgres---read-uncommitted.jpg","mainEntityOfPage":"https://deathbykeystroke.com/articles/20211015-dirty-data-on-postgres---read-uncommitted.html","url":"https://deathbykeystroke.com/articles/20211015-dirty-data-on-postgres---read-uncommitted.html"}</script>
     <link rel="stylesheet" href="/s/style.css" />
   </head>
-  <body>
-    <div id="title">
-      <a href="/"><img alt="dbks logo" src="/i/dbks.png" /></a> <a href="/"><h1>deathbykeystroke</h1></a>
+  <body class="post" style="--h:96;--x:56%;--y:37%;--x2:36%;--y2:21%;--art:url('/i/art/20211015-dirty-data-on-postgres---read-uncommitted.jpg')">
+    <nav class="topbar"><a class="cell" href="/">Death By Keystroke</a><a class="cell on" href="/topics/programming.html">Programming</a><a class="cell" href="/topics/raku.html">Raku</a><a class="cell" href="/topics/go.html">Go</a></nav>
+    <div class="subbar">
+      <a class="logo" href="/">DBKS</a>
+      <span class="section">Programming</span>
+      <span class="spacer"></span>
+      <a href="https://github.com/tony-o">GitHub</a>
+      <a href="https://twitter.com/oynoto">Twitter</a>
+      <a class="pill" href="https://www.patreon.com/oynot">Patreon</a>
     </div>
-    <div id="article">
-      <h1>Dirty Data on Postgres - Read Uncommitted</h1>
-      <h6>// date:  2021-10-15</h6>
-      <h6>// filed: <a href="/tags/database.html">database</a>, <a href="/tags/postgres.html">postgres</a></h6>
-      <h6>// <a href="https://deathbykeystroke.com/articles/20211015-dirty-data-on-postgres---read-uncommitted.html">perma</a></h6>
-      <br/>
 
-      <p>The problem: long running update transactions prevent users from
+    <header id="posthead" class=" img">
+      <h1>Dirty Data on Postgres - Read Uncommitted</h1>
+      <p class="dek">Using Postgres replicas in Docker to mimic MySQL's Read Uncommitted, so readers aren't stuck waiting behind a long-running update.</p>
+      <div class="byline">
+        <h6>// date:  <time datetime="2021-10-15">2021-10-15</time></h6>
+        <h6>// filed: <a href="/tags/database.html">database</a>, <a href="/tags/postgres.html">postgres</a></h6>
+        <h6>// <a href="https://deathbykeystroke.com/articles/20211015-dirty-data-on-postgres---read-uncommitted.html">perma</a></h6>
+      </div>
+    </header>
+    <div id="banner" class=" img"></div>
+    <div id="article">
+<p>The problem: long running update transactions prevent users from
 retrieving data from your Postgres database while the lock is
 active.</p>
 <p>Solution: create a "highly available" proof of concept with Postgres
 that emulates MySQL's Read Uncommitted option.</p>
-<h2 id="setup">Setup</h2>
+<h3 id="setup">Setup</h3>
 <p>We're going to use docker containers for this so if you're running on
 hardware you can skip some of the container image steps. While we go
 through this we'll verify that we can see the problem so that we know
 our solution actually works.</p>
-<h3 id="setup-a-postgres-containers">Setup a Postgres Containers</h3>
+<h4 id="setup-a-postgres-containers">Setup a Postgres Containers</h4>
 <p>For this proof of concept we need a postgres primary and secondary.
 The primary will provide us with a writeable system of record. It will
 still respond to read queries but it is the only writeable connection
@@ -117,8 +143,8 @@ primary start and the secondary eventually start. Don't be worried about
 the secondary failing a few times during startup, this may happen
 because the primary may take a few minutes to start accepting
 connections.</p>
-<h2 id="now-build-the-dog-in-our-corn-dog">Now Build the Dog in Our Corn
-Dog</h2>
+<h3 id="now-build-the-dog-in-our-corn-dog">Now Build the Dog in Our Corn
+Dog</h3>
 <p>This is how we're going to allow users to get a dirty read from the
 secondary while the primary is updating. Let's add pgpool-II. You can
 read about it more in depth <a
@@ -191,7 +217,7 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="
 <p>If you'd like to check this out as a repo all of the files for
 building can be found on <a
 href="https://github.com/tony-o/tony-o.github.io/tree/master/scratch/pgpool">github</a></p>
-<h2 id="what-exactly-did-we-do">What Exactly Did We Do?</h2>
+<h3 id="what-exactly-did-we-do">What Exactly Did We Do?</h3>
 <p>Well, we made dirty data available to consumers who don't require
 <em>exactly</em> correct data at read time. This can be something as
 simple as we're just showing a user some data that we know to be true at
@@ -221,7 +247,6 @@ making your user wait until a long running table lock completes.</p>
 better configurations for all of these but this should get you started
 towards making your dreams come true or at least making them readable
 while you update them.</p>
-
 
     </div>
     <div id="footer">

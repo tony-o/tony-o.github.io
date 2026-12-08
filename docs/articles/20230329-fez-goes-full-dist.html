@@ -1,26 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>dbks - Fez Goes Full Dist</title>
-   	<meta name="description" content="Fez Goes Full Dist" />
+    <title>Fez Goes Full Dist | Death By Keystroke</title>
+   	<meta name="description" content="What's new in fez: project skeletons, dependency and resource management, a review step, command guessing and a verbose flag for bug reports." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type" />
     <meta content="utf-8" http-equiv="encoding" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.2.0/styles/base16/danqing.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Big+Shoulders+Display:wght@900&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" />
+    <link rel="canonical" href="https://deathbykeystroke.com/articles/20230329-fez-goes-full-dist.html" />
+    <meta property="og:site_name" content="Death By Keystroke" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Fez Goes Full Dist | Death By Keystroke" />
+    <meta property="og:description" content="What's new in fez: project skeletons, dependency and resource management, a review step, command guessing and a verbose flag for bug reports." />
+    <meta property="og:url" content="https://deathbykeystroke.com/articles/20230329-fez-goes-full-dist.html" />
+    <meta property="og:image" content="https://deathbykeystroke.com/i/art/20230329-fez-goes-full-dist.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Fez Goes Full Dist | Death By Keystroke" />
+    <meta name="twitter:description" content="What's new in fez: project skeletons, dependency and resource management, a review step, command guessing and a verbose flag for bug reports." />
+    <meta name="twitter:image" content="https://deathbykeystroke.com/i/art/20230329-fez-goes-full-dist.jpg" />
+    <link rel="preload" as="image" href="/i/art/20230329-fez-goes-full-dist.jpg" fetchpriority="high" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"tony-o"},"datePublished":"2023-03-29","headline":"Fez Goes Full Dist","image":"https://deathbykeystroke.com/i/art/20230329-fez-goes-full-dist.jpg","mainEntityOfPage":"https://deathbykeystroke.com/articles/20230329-fez-goes-full-dist.html","url":"https://deathbykeystroke.com/articles/20230329-fez-goes-full-dist.html"}</script>
     <link rel="stylesheet" href="/s/style.css" />
   </head>
-  <body>
-    <div id="title">
-      <a href="/"><img alt="dbks logo" src="/i/dbks.png" /></a> <a href="/"><h1>deathbykeystroke</h1></a>
+  <body class="post" style="--h:239;--x:79%;--y:54%;--x2:81%;--y2:52%;--art:url('/i/art/20230329-fez-goes-full-dist.jpg')">
+    <nav class="topbar"><a class="cell" href="/">Death By Keystroke</a><a class="cell" href="/topics/programming.html">Programming</a><a class="cell on" href="/topics/raku.html">Raku</a><a class="cell" href="/topics/go.html">Go</a></nav>
+    <div class="subbar">
+      <a class="logo" href="/">DBKS</a>
+      <span class="section">Raku</span>
+      <span class="spacer"></span>
+      <a href="https://github.com/tony-o">GitHub</a>
+      <a href="https://twitter.com/oynoto">Twitter</a>
+      <a class="pill" href="https://www.patreon.com/oynot">Patreon</a>
     </div>
-    <div id="article">
-      <h1>Fez Goes Full Dist</h1>
-      <h6>// date:  2023-03-29</h6>
-      <h6>// filed: <a href="/tags/rakudo.html">rakudo</a>, <a href="/tags/programming.html">programming</a></h6>
-      <h6>// <a href="https://deathbykeystroke.com/articles/20230329-fez-goes-full-dist.html">perma</a></h6>
-      <br/>
 
-      <h1 id="fez-goes-full-dist">Fez Goes Full Dist</h1>
+    <header id="posthead" class=" img">
+      <h1>Fez Goes Full Dist</h1>
+      <p class="dek">What's new in fez: project skeletons, dependency and resource management, a review step, command guessing and a verbose flag for bug reports.</p>
+      <div class="byline">
+        <h6>// date:  <time datetime="2023-03-29">2023-03-29</time></h6>
+        <h6>// filed: <a href="/tags/rakudo.html">rakudo</a>, <a href="/tags/programming.html">programming</a></h6>
+        <h6>// <a href="https://deathbykeystroke.com/articles/20230329-fez-goes-full-dist.html">perma</a></h6>
+      </div>
+    </header>
+    <div id="banner" class=" img"></div>
+    <div id="article">
+<h2 id="fez-goes-full-dist">Fez Goes Full Dist</h2>
 <p>SWEET! What does that mean?</p>
 <ul>
 <li>initialize dist skeletons with <code>init</code></li>
@@ -44,7 +70,7 @@ terminal history balloon as the dependency chain is calculated. It just
 downloads and installs. It's in mind that a zero dependency option
 <em>should</em> be available and it wasn't.</p>
 <p>Enough philosophy already let's get to the FEATURES!</p>
-<h2 id="fez-init-module"><code>fez init [&lt;module&gt;]</code></h2>
+<h3 id="fez-init-module"><code>fez init [&lt;module&gt;]</code></h3>
 <p>Running <code>fez init</code> will prompt you for a module name
 unless your provided one as an argument. This is asking for the initial
 module you'd like to create and generates a dist name for it:</p>
@@ -77,8 +103,8 @@ MyShiny--Module/
 }</code></pre>
 <p>The rest of the examples are going to use this repo and update that
 meta.</p>
-<h2 id="manage-depends-build-depends-and-resource">Manage Depends,
-Build-Depends, and Resource</h2>
+<h3 id="manage-depends-build-depends-and-resource">Manage Depends,
+Build-Depends, and Resource</h3>
 <p>Let's say we're developing and BOOM, suddenly we need FNV hashing. We
 can add that dependency to the META with the command:</p>
 <pre><code>$ fez depends Digest::FNV
@@ -102,7 +128,7 @@ can add that dependency to the META with the command:</p>
   &quot;version&quot;: &quot;0.0.1&quot;
 }</code></pre>
 <p>That's it. That's all there is to it.</p>
-<h3 id="build-depends">Build Depends</h3>
+<h4 id="build-depends">Build Depends</h4>
 <p>To add a build depends you'd just pass the flag <code>-b</code> or
 <code>--build</code>:</p>
 <pre><code>$ fez depends -b Test
@@ -125,7 +151,7 @@ can add that dependency to the META with the command:</p>
   ],
   &quot;version&quot;: &quot;0.0.1&quot;
 }</code></pre>
-<h3 id="resources">Resources</h3>
+<h4 id="resources">Resources</h4>
 <p>And, for resources, it's as simple as:</p>
 <pre><code>$ fez resource templates/abc
 &gt;&gt;= Resource is not in META, adding it
@@ -161,7 +187,7 @@ resources/
 <p>Note that we didn't have to specify <code>resources</code> as a
 directory in the resource we needed and we also didn't have to manually
 create any directories.</p>
-<h2 id="commands">Commands</h2>
+<h3 id="commands">Commands</h3>
 <p>To view available commands and what they do:</p>
 <pre><code>$ fez command
 &gt;&gt;= test: zef test .</code></pre>
@@ -173,7 +199,7 @@ commands.</p>
 <pre><code>$ fez run test
 &gt;&gt;= INFO: ===&gt; Testing: MyShiny--Module:ver&lt;0.0.1&gt;:auth&lt;zef:tony-o&gt;
 &gt;&gt;= INFO: ===&gt; Testing [OK] for MyShiny--Module:ver&lt;0.0.1&gt;:auth&lt;zef:tony-o&gt;</code></pre>
-<h2 id="review">Review</h2>
+<h3 id="review">Review</h3>
 <p><code>fez review</code> can be used to inspect the current repo. This
 command no longer looks at dist files, it inspects what's on disk and
 what fez would bundle. If we run it right now then we'll see it does in
@@ -198,7 +224,7 @@ complain about it? You can now control what fez gripes about with the
 <code>.fez</code> config file. We'll need an entry in that file:</p>
 <div class="sourceCode" id="cb14"><pre
 class="sourceCode json"><code class="sourceCode json"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="er">...</span><span class="fu">,</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="er">...,</span></span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;ignore-depends&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;Digest::FNV&quot;</span><span class="ot">]</span></span>
 <span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
 <p>Now, fez does what we want:</p>
@@ -231,16 +257,16 @@ did its best to navigate that chaos but as <code>fez</code> simplified
 its bundling strategies the <code>checkbuild</code> command was solving
 an increasingly different problem. Better to tear it out and give it a
 better name and focus.</p>
-<h2 id="gitignore-globbing">GitIgnore Globbing</h2>
+<h3 id="gitignore-globbing">GitIgnore Globbing</h3>
 <p>The globber that shipped around v38 was a strict type globber. After
 some fiddling it's much closer to what you'd get from a .gitignore file
 and can be used either way. This shipped in v45 so please update if
 you've been manually bundling and give the new globber a go.</p>
-<h2 id="usage-statements-and-short-commandsflags">Usage Statements and
-Short Commands/Flags</h2>
+<h3 id="usage-statements-and-short-commandsflags">Usage Statements and
+Short Commands/Flags</h3>
 <p><code>fez</code> used to just spit out generic USAGE. NOT ANYMORE,
 PEOPLE. Some examples:</p>
-<h3 id="command-guessing">Command Guessing</h3>
+<h4 id="command-guessing">Command Guessing</h4>
 <pre><code>$ fez org
 Fez - Raku dist manager
 
@@ -262,8 +288,8 @@ Did you mean any of the following?
   fez meta
   fez org members
   fez org meta</code></pre>
-<h3 id="better-help-for-specific-commands">Better Help for Specific
-Commands</h3>
+<h4 id="better-help-for-specific-commands">Better Help for Specific
+Commands</h4>
 <p>Each command also gets short flags/commands. They can be seen in the
 usage statements for those commands:</p>
 <pre><code>$ fez run -h
@@ -284,7 +310,7 @@ FLAGS
 
 Runs a command with timeout. Available commands can be shown with `fez command`</code></pre>
 <p>Enjoy.</p>
-<h2 id="full-debug">Full Debug</h2>
+<h3 id="full-debug">Full Debug</h3>
 <p>Another added a feature that should help both with bug reports and
 your understanding of <code>fez</code> is the magical <code>-v</code>
 flag. This flag is universal and will produce a large output in most
@@ -361,7 +387,6 @@ cases but you'll see exactly what's happening and when:</p>
 <p>Here we can inspect what's happening in <code>fez</code>. It's using
 zlib to package the modules, wget to distribute, etc etc.</p>
 <p>PLEASE include this output in bug reports moving forward.</p>
-
 
     </div>
     <div id="footer">

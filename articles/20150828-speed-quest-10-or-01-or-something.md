@@ -1,6 +1,7 @@
 Speed Quest 1.0, or 0.1, or something
 speed-quest-10-or-01-or-something
 programming, rakudo
+Generating JSON was the bottleneck in zef. Benchmarks of to-json, JSON::Tiny and JSON::Fast in Perl 6, and a faster to-json that cut the run by 292 seconds.
 
 ## JSON Headaches
 

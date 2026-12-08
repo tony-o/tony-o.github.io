@@ -1,6 +1,7 @@
 zef ++ ecosystem
 zef--ecosystem
 programming, rakudo
+A proposal to make the git-hosted Raku module ecosystem available to zef, plus an early look at upload tools for module authors.
 
 
 

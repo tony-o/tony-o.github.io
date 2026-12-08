@@ -1,6 +1,7 @@
 Fez Orgs: A Winter Solstice Miracle
 fez-orgs-a-winter-solstice-miracle
 programming, rakudo
+How to use fez orgs for Raku modules: create an org, invite people, manage admin and member roles, and leave.
 
 Fez now has orgs, it happened over the weekend. Let's take a look at how to get started with them:
 

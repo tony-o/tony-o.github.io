@@ -1,26 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>dbks - Rakudo Nightly & Faster CI</title>
-   	<meta name="description" content="Rakudo Nightly & Faster CI" />
+    <title>Rakudo Nightly &amp; Faster CI | Death By Keystroke</title>
+   	<meta name="description" content="Faster CI for Raku modules using a Docker image of nightly Rakudo, with ready-to-copy configs for Travis CI and Circle CI." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type" />
     <meta content="utf-8" http-equiv="encoding" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.2.0/styles/base16/danqing.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Big+Shoulders+Display:wght@900&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" />
+    <link rel="canonical" href="https://deathbykeystroke.com/articles/20190925-rakudo-nightly--faster-ci.html" />
+    <meta property="og:site_name" content="Death By Keystroke" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Rakudo Nightly &amp; Faster CI | Death By Keystroke" />
+    <meta property="og:description" content="Faster CI for Raku modules using a Docker image of nightly Rakudo, with ready-to-copy configs for Travis CI and Circle CI." />
+    <meta property="og:url" content="https://deathbykeystroke.com/articles/20190925-rakudo-nightly--faster-ci.html" />
+    <meta property="og:image" content="https://deathbykeystroke.com/i/art/20190925-rakudo-nightly--faster-ci.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Rakudo Nightly &amp; Faster CI | Death By Keystroke" />
+    <meta name="twitter:description" content="Faster CI for Raku modules using a Docker image of nightly Rakudo, with ready-to-copy configs for Travis CI and Circle CI." />
+    <meta name="twitter:image" content="https://deathbykeystroke.com/i/art/20190925-rakudo-nightly--faster-ci.jpg" />
+    <link rel="preload" as="image" href="/i/art/20190925-rakudo-nightly--faster-ci.jpg" fetchpriority="high" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"tony-o"},"datePublished":"2019-09-25","headline":"Rakudo Nightly & Faster CI","image":"https://deathbykeystroke.com/i/art/20190925-rakudo-nightly--faster-ci.jpg","mainEntityOfPage":"https://deathbykeystroke.com/articles/20190925-rakudo-nightly--faster-ci.html","url":"https://deathbykeystroke.com/articles/20190925-rakudo-nightly--faster-ci.html"}</script>
     <link rel="stylesheet" href="/s/style.css" />
   </head>
-  <body>
-    <div id="title">
-      <a href="/"><img alt="dbks logo" src="/i/dbks.png" /></a> <a href="/"><h1>deathbykeystroke</h1></a>
+  <body class="post" style="--h:164;--x:44%;--y:15%;--x2:71%;--y2:72%;--art:url('/i/art/20190925-rakudo-nightly--faster-ci.jpg')">
+    <nav class="topbar"><a class="cell" href="/">Death By Keystroke</a><a class="cell" href="/topics/programming.html">Programming</a><a class="cell on" href="/topics/raku.html">Raku</a><a class="cell" href="/topics/go.html">Go</a></nav>
+    <div class="subbar">
+      <a class="logo" href="/">DBKS</a>
+      <span class="section">Raku</span>
+      <span class="spacer"></span>
+      <a href="https://github.com/tony-o">GitHub</a>
+      <a href="https://twitter.com/oynoto">Twitter</a>
+      <a class="pill" href="https://www.patreon.com/oynot">Patreon</a>
     </div>
-    <div id="article">
-      <h1>Rakudo Nightly & Faster CI</h1>
-      <h6>// date:  2019-09-25</h6>
-      <h6>// filed: <a href="/tags/programming.html">programming</a>, <a href="/tags/rakudo.html">rakudo</a></h6>
-      <h6>// <a href="https://deathbykeystroke.com/articles/20190925-rakudo-nightly--faster-ci.html">perma</a></h6>
-      <br/>
 
-      <p>This article is going to walk through using a docker image to CI
+    <header id="posthead" class=" img">
+      <h1>Rakudo Nightly & Faster CI</h1>
+      <p class="dek">Faster CI for Raku modules using a Docker image of nightly Rakudo, with ready-to-copy configs for Travis CI and Circle CI.</p>
+      <div class="byline">
+        <h6>// date:  <time datetime="2019-09-25">2019-09-25</time></h6>
+        <h6>// filed: <a href="/tags/programming.html">programming</a>, <a href="/tags/rakudo.html">rakudo</a></h6>
+        <h6>// <a href="https://deathbykeystroke.com/articles/20190925-rakudo-nightly--faster-ci.html">perma</a></h6>
+      </div>
+    </header>
+    <div id="banner" class=" img"></div>
+    <div id="article">
+<p>This article is going to walk through using a docker image to CI
 little modules on Circle CI and Travis CI - tl;dr just copy the
 appropriate config files for your choice of CI and modify for system
 dependencies.</p>
@@ -28,7 +54,7 @@ dependencies.</p>
 benefit is the module can be tested against the latest rakudo build plus
 regression tested against whatever tags you find in the
 tonyodell/rakudo-nightly repo.</p>
-<h2 id="docker">docker</h2>
+<h3 id="docker">docker</h3>
 <p>In the event that you're unfamiliar with docker: docker falls
 somewhere between a jail and virtual machine. You don't really need to
 know much about docker to follow along and the options used to make
@@ -37,7 +63,7 @@ below.</p>
 <p>For the rest of the tutorial we'll use (this
 repo)[https://hub.docker.com/r/tonyodell/rakudo-nightly] for rakudo
 nightly.</p>
-<h2 id="travis-ci">travis ci</h2>
+<h3 id="travis-ci">travis ci</h3>
 <div class="sourceCode" id="cb1"><pre
 class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">language</span><span class="kw">:</span><span class="at"> minimal</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -52,20 +78,20 @@ class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb1-1"><a href="
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="at">  -w /tmp/test</span></span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="at">  tonyodell/rakudo-nightly:latest</span></span>
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="at">  bash -c &#39;apt update; apt install -y ca-certificates; zef install -v --deps-only . &amp;&amp; zef test .&#39;</span></span></code></pre></div>
-<h2 id="language-minimal">language: minimal</h2>
+<h3 id="language-minimal">language: minimal</h3>
 <p>Usually in travis-ci we'd use <code>language: perl6</code> as it's
 been available for quite some time. Because we're using a prefab image
 and don't want to build rakudo on every CI cycle, we don't need much on
 the host so we'll stick with the minimal image.</p>
-<h2 id="services-docker">services: docker</h2>
+<h3 id="services-docker">services: docker</h3>
 <p>Let Travis know we want to use docker on this run.</p>
-<h2 id="dockerpull..">before_install:</h2>
+<h3 id="dockerpull..">before_install:</h3>
 <p>Pull down a recent image of rakudo-nightly so we can test inside of
 the container later. If you need a specific version of rakudo-nightly
 then this is the first of two places to change the tag. Multiple
 versions can be pulled here; perhaps testing against a nightly and a
 known supported release.</p>
-<h2 id="dockerrun..">script:</h2>
+<h3 id="dockerrun..">script:</h3>
 <blockquote>
 <p>... -v $(pwd):/tmp/test:rw ...</p>
 </blockquote>
@@ -95,7 +121,7 @@ test the module.</p>
 less time. The Bench module ran CI in a little over a minute compared to
 around five and a half minutes. It ran in 50s when fully optimized for
 that module.</p>
-<h2 id="circle-ci">Circle CI</h2>
+<h3 id="circle-ci">Circle CI</h3>
 <div class="sourceCode" id="cb2"><pre
 class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">version</span><span class="kw">:</span><span class="at"> </span><span class="dv">2</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">jobs</span><span class="kw">:</span></span>
@@ -125,7 +151,6 @@ module.</p>
 <p>If you have questions, find anything broken, or would like more
 topics covered around testing modules with travis or circle (or ??) with
 docker, feel free to hit me up in freenode#perl6 @tony-o</p>
-
 
     </div>
     <div id="footer">

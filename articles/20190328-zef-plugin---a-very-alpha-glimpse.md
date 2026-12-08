@@ -1,6 +1,7 @@
 zef plugin - a very alpha glimpse
 zef-plugin---a-very-alpha-glimpse
 programming, rakudo
+An early look at zef plugins: building a small plugin that views and edits zef's config from the command line, then installing it.
 
 **Disclaimer:** This design could change before zef plugins is thrown into the world but this is the initial look at the plugin paradigm and something you can follow along and actually use today.
 
